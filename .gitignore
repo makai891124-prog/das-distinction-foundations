@@ -1,0 +1,22 @@
+# Lean 4 build artifacts
+lean/.lake/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# LaTeX build intermediates (keep .tex and final .pdf!)
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

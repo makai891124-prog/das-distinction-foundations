@@ -1,0 +1,76 @@
+{
+  "module1_distinction_core": {
+    "single_involution_max_orbit": 2,
+    "dihedral_range_checked": [
+      -50,
+      50
+    ],
+    "binary_roundtrip_checked": 2048,
+    "status": "PASS"
+  },
+  "module2_binary_precision": {
+    "galois_adjunction_pairs_checked": 13041,
+    "pi_err_at_k40": 3.3027990744853183e-13,
+    "sqrt2_err_at_k40": 2.3879462322754317e-13,
+    "adic2_negOne_verified_up_to_k": 32,
+    "status": "PASS"
+  },
+  "module3_adjoint_int_calculus": {
+    "greens_identity_max_int_err": 0,
+    "laplacian_min_eig": 0.0023355463353474963,
+    "laplacian_max_eig_err": 1.7763568394002505e-15,
+    "umbral_falling_power_checked_deg": 9,
+    "dyadic_pullback_max_err": 1.1102230246251565e-16,
+    "leibniz_defect_k12": 0.0008519120919818159,
+    "status": "PASS"
+  },
+  "module4_representation_theory": {
+    "wht_dim": 6,
+    "wht_parseval_exact": true,
+    "noether_odd_zero_modes": 32,
+    "euler_four_square_random_tests": 10000,
+    "cocycle_exact_defect_2000_steps": 0,
+    "float32_final_defect_2000_steps": 3.075599670410156e-05,
+    "status": "PASS"
+  },
+  "module5_arithmetic_riemann_bridge": {
+    "binary_decomp_checked": 4999,
+    "dyadic_shell_partition_checked_K": 12,
+    "eta_euler_max_err_t_le_45": 9.498267717001678e-12,
+    "first_10_riemann_zeros": [
+      14.134725,
+      21.02204,
+      25.010858,
+      30.424876,
+      32.935062,
+      37.586178,
+      40.918719,
+      43.327073,
+      48.005151,
+      49.773832
+    ],
+    "mertens_at_65535": 14,
+    "mertens_ratio_over_sqrt_x": 0.0547,
+    "status": "PASS"
+  },
+  "lean4_zero_trust_audit": {
+    "lean_version": "4.35.0-rc3",
+    "external_imports": [],
+    "total_audited_theorems": 67,
+    "zero_axiom_count": 6,
+    "zero_axiom_examples": [
+      "DASFoundations.Dist.flip_involutive",
+      "DASFoundations.Dist.flip_ne_self",
+      "DASFoundations.ref0_ref1_noncomm",
+      "DASFoundations.RepresentationTheory.V4.cocycle_unit",
+      "DASFoundations.RepresentationTheory.V4.cocycle_assoc_condition",
+      "DASFoundations.RepresentationTheory.TwistedQuat.hamilton_relations"
+    ],
+    "propext_quot_only_count": 18,
+    "standard_three_axioms_count": 43,
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "native_decide_count": 0,
+    "status": "PASS"
+  }
+}

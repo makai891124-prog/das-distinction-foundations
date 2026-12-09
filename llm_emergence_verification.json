@@ -1,0 +1,48 @@
+{
+  "mhc_and_deltanet": {
+    "mhc_max_norm_ratio_64L": 1.0,
+    "unconstrained_final_norm_64L": 935.7678630654048,
+    "int_birkhoff_random_checks": 500,
+    "deltanet_max_orthogonal_drift": 1.405781202769495e-15,
+    "status": "PASS"
+  },
+  "walsh_and_moe": {
+    "additive_xor_min_l2_error": 4,
+    "bilinear_xor_l2_error": 0,
+    "qwen4_moe_combinations": 409663695276000,
+    "qwen4_active_ratio_pct": 3.125,
+    "status": "PASS"
+  },
+  "compositional_emergence": {
+    "bernoulli_and_subthreshold_grid_checks": 404,
+    "cliff_amplification_T40_at_p098": 18.19,
+    "p40_jump_from_p085_to_p098": [
+      0.0015,
+      0.4457
+    ],
+    "status": "PASS"
+  },
+  "quantization_and_rope": {
+    "dot_err_at_k8_d2048": 0.02140186971988456,
+    "proven_bound_at_k8_d2048": 3.217270555678371,
+    "rope_random_int_checks": 1000,
+    "status": "PASS"
+  },
+  "lean4_full_90_audit": {
+    "total_audited_theorems": 90,
+    "zero_axiom_count": 6,
+    "propext_quot_only_count": 21,
+    "standard_three_axioms_count": 63,
+    "module6_llm_emergence": {
+      "total": 23,
+      "zero_ax": 0,
+      "no_choice": 3,
+      "std_three": 20
+    },
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "native_decide_count": 0,
+    "external_imports": [],
+    "status": "PASS"
+  }
+}

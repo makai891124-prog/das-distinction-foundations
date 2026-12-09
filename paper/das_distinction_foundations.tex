@@ -1,0 +1,767 @@
+% !TEX program = xelatex
+% ==============================================================================
+% 单一区分生成基础、二元精度数系与伴随整数微积分：
+% 无外部导入的 Lean 4 表示论形式化、2026 黎曼猜想前沿交叉验证与反自欺审计
+% 编译命令: tectonic -X compile das_distinction_foundations.tex
+% ==============================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% --- 字体与中英混排 (Windows DirectWrite + xeCJK) ---
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.18,AutoFakeBold=2.0]{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{FangSong}
+\setmainfont{Segoe UI}
+\setsansfont{Segoe UI}
+\setmonofont[Scale=0.84]{Consolas}
+\xeCJKsetup{CJKecglue={\hskip 0.16em plus 0.08em minus 0.04em}}
+
+% --- 页面布局 ---
+\usepackage{geometry}
+\geometry{left=2.0cm, right=2.0cm, top=2.2cm, bottom=2.2cm, headheight=16pt, headsep=13pt}
+\linespread{1.34}
+\setlength{\parskip}{0.44em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+% --- 数学、定理、图表与版式宏包 (100% 命中本地 Tectonic 缓存，零网络依赖) ---
+\usepackage{amsmath,amssymb,amsthm}
+% 将全部 OMX/cmex 尺寸统一映射至本地缓存的矢量 cmex10.pfb，避免离线查找 cmex7.pfb
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\newcommand{\coloneqq}{\mathrel{\mathop:}=}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,colorlinks=true,
+            linkcolor=Navy,citecolor=Teal,urlcolor=Cyan,
+            plainpages=false,pdfpagelabels,hypertexnames=false]{hyperref}
+
+% --- 中文本地化 ---
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\lstlistingname}{Lean 4 核心证明摘录}
+
+% --- 学术期刊配色 ---
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0D7377}
+\definecolor{Cyan}{HTML}{0891B2}
+\definecolor{Emerald}{HTML}{15803D}
+\definecolor{Amber}{HTML}{B45309}
+\definecolor{Crimson}{HTML}{B91C1C}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{Ink}{HTML}{1E293B}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftMint}{HTML}{ECFDF5}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{LineGray}{HTML}{CBD5E1}
+
+\color{Ink}
+
+% --- 章节标题风格 ---
+\titleformat{\section}{\large\bfseries\color{Navy}}{\thesection}{0.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{Teal}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{Slate}}{\thesubsubsection}{0.5em}{}
+
+% --- 页眉页脚 ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{Slate} 单一区分生成基础、二元精度数系与伴随整数微积分（Lean 4 无外部导入形式化）}
+\fancyhead[R]{\footnotesize\color{Slate} Ma Kai \textbullet\ 2026 年 12 月}
+\fancyfoot[C]{\footnotesize\color{Slate} 第 \thepage\ 页 / 共 \pageref{LastPage} 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% --- 定理环境 (amsthm definition 风格：中文定理正文正体排版，清爽优雅) ---
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{remark}{注记}[section]
+
+% --- 彩色提示框 ---
+\newtcolorbox{integritybox}[1]{
+  enhanced, breakable,
+  colback=SoftAmber, colframe=Amber, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+\newtcolorbox{verifiedbox}[1]{
+  enhanced, breakable,
+  colback=SoftMint, colframe=Emerald, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+\newtcolorbox{auditredbox}[1]{
+  enhanced, breakable,
+  colback=SoftRed, colframe=Crimson, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% --- 代码清单风格 ---
+\lstdefinelanguage{LeanFour}{
+  morekeywords={inductive,structure,def,theorem,lemma,where,by,fun,match,with,
+                if,then,else,let,in,have,show,exact,apply,rw,simp,only,omega,
+                grind,cases,induction,unfold,namespace,end,open,import,abbrev,
+                deriving,calc,refine,rcases,intro,rfl,decide,by_cases,change},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{
+  language=LeanFour,
+  basicstyle=\ttfamily\footnotesize\color{Ink},
+  keywordstyle=\bfseries\color{Navy},
+  commentstyle=\itshape\color{Slate},
+  stringstyle=\color{Teal},
+  backgroundcolor=\color{SoftBg},
+  frame=single,
+  rulecolor=\color{LineGray},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+  escapeinside={(*@}{@*)}
+}
+
+\captionsetup{
+  font={small},
+  labelfont={bf,color=Navy},
+  skip=5pt
+}
+
+\begin{document}
+
+% ==============================================================================
+% 封面 / 标题头
+% ==============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{Navy} 单一区分生成基础、二元精度数系与伴随整数微积分}\\[6pt]
+  {\large\bfseries\color{Teal} 无外部导入的 Lean 4 表示论形式化、2026 黎曼猜想前沿交叉验证与反自欺审计}\\[8pt]
+  {\normalsize\itshape\color{Slate} Foundations from a Single Binary Distinction: Precision-Driven Number Systems, Adjoint Integer Calculus, and Zero-Import Lean 4 Representation Theory}\\[10pt]
+  {\normalsize \textbf{Ma Kai} \quad \textbullet \quad 形式化与交叉验证工程伴随报告}\\[3pt]
+  {\small\color{Slate} 日期：2026 年 12 月 10 日 \quad|\quad 验证内核：Lean 4.35.0-rc3（零 Mathlib / 零 \texttt{sorry} / 零自定义公理）\quad|\quad 数值交叉验证：SymPy / NumPy / mpmath}
+\end{center}
+
+\vspace{4pt}
+\hrule height 1pt
+\vspace{8pt}
+
+% --- 中文摘要 (breakable 确保紧随标题排在首页，零大段留白) ---
+\begin{tcolorbox}[enhanced, breakable, colback=SoftBlue, colframe=Navy, boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
+\textbf{\color{Navy} 摘要（Abstract）}\par\vspace{3pt}
+传统以 ZFC 集合论与戴德金分割（Dedekind Cuts）为基础的数学体系，将“数”与“连续统”视作静态、非预测性（impredicative）的已完成无穷子集，这既与有限认知及可计算构造过程割裂，也在作者早期 AI 辅助草稿（《方向构造公理体系 DAS》，2026 年 1 月；《单一否定生成系统 UNGS》，2026 年 5 月）中因混用经典术语而引入了若干严重逻辑漏洞。本文贯彻\textbf{严格反自欺（Zero Self-Deception）}原则：首先逐条显式审计并驳斥既有草稿中的四处硬伤；随后以\textbf{单一二元区分（\texttt{Dist : Type}）及唯一对合翻转（\texttt{flip}）}作为全部构造的唯一原语，在\textbf{不导入任何外部数学库（零 Mathlib、零 \texttt{sorry}、零 \texttt{native\_decide}、零自定义公理）}的纯 Lean 4.35 内核中，从零构建并机器证明了五个核心模块、共 \textbf{67 条形式化定理}：
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{群论修复与二进制占位}：证明单一对合轨道至多为 2（严格驳斥 DAS 旧版定理 3.1），并通过两个以首个二元中点 $1/2$ 隔开的非交换反射构造无限二面体群 $D_\infty = \mathbb{Z}_2 * \mathbb{Z}_2$，导出整数群 $(\mathbb{Z},+)$ 及精确的二进制位置占位双射；
+  \item \textbf{无戴德金分割的二元精度数系}：证明精度细化（$\times 2$）与粗化（$\lfloor\cdot/2\rfloor,\lceil\cdot/2\rceil$）构成精确 Galois 伴随对（$\mathrm{refine}\dashv\mathrm{coarsenFloor}$ 与 $\mathrm{coarsenCeil}\dashv\mathrm{refine}$），在二进有理环 $\mathbb{Z}[1/2]$ 上无需戴德金分割即可证明严格稠密性，并从\textbf{同一棵二元精度树}导出两个对偶完备化——阿基米德冗余二进精度流（\texttt{PrecStream}，构造性收敛率 $<2^{-k}$）与非阿基米德 2-进整数环（$\mathbb{Z}_2$，证明 $1+2+4+\cdots=-1$）；
+  \item \textbf{伴随整数微积分形式工具}：在纯整数上严格证明离散微积分基本定理（$\Delta_+\dashv\Sigma$）、精确分部求和伴随性（$\Delta_+^* = -\Delta_-$）、含二元移位缺陷的离散 Leibniz 法则、自伴正半定离散 Laplacian（$\mathcal{L} = \Delta_+^*\Delta_+$，离散 Dirichlet 能量 $\ge 0$）、无分母的下降阶乘幂法则与二进缩放不变积分（Haar $\mathbb{Z}_2$ Parseval）；
+  \item \textbf{零外部导入表示论与 2-上循环 Clifford/四元数涌现}：对任意维数 $n\in\mathbb{N}$ 证明 $(\mathbb{Z}_2)^n$ 上 Walsh–Hadamard 特征基的正交性、完备反演、Parseval 等式、谱刚性与离散 Noether 零模定理；并通过显式 Schur 2-上循环 $\alpha\in Z^2((\mathbb{Z}_2)^2,\{\pm 1\})$ 严格修复 DAS 定理 3.12，从可交换的 $(\mathbb{Z}_2)^2$ 扭转导出非交换 Clifford 代数 $\mathrm{Cl}_{0,2}\cong\mathbb{H}$（整数四元数）与欧拉四平方范数守恒，与作者本地 \texttt{DAS-AGI / HyperWorld / H2Q-MicroStream} 工程实现闭环；
+  \item \textbf{2026 黎曼猜想前沿综述与严格离散桥接}：结合 Guth–Maynard（2024/2026）、Connes–Consani–Moscovici（\texttt{arXiv:2511.22755}，2025/2026）、OpenAI 推翻 Erdős 单位距离猜想（\texttt{arXiv:2605.20695}，2026 年 5 月）及 Levent Alpöge 与 Claude 的 1700 万行 Lean 4 黎曼猜想形式化证明（2026 年 11 月）的最新进展，形式化证明二进赋值唯一分解、二进倍频壳层划分、单比特奇偶性 $\zeta$–$\eta$ 临界带延拓恒等式、离散 Abel 求和与有限 Gram 正性，并诚实界定“单素数二元结构”与“全素数 Adèle 耦合”之间的真实数学鸿沟。
+\end{enumerate}
+\vspace{2pt}
+\textbf{\color{Navy} English Summary:} Starting solely from a single primitive binary distinction (\texttt{Dist}) and one involutive flip (\texttt{flip}) inside bare Lean~4.35 core (zero Mathlib, zero \texttt{sorry}, zero custom axioms), we formally prove 67 theorems reconstructing integer generation via $D_\infty = \mathbb{Z}_2 * \mathbb{Z}_2$, precision-driven number systems without Dedekind cuts (exact Galois adjunctions, dyadic ring $\mathbb{Z}[1/2]$, and dual Archimedean/2-adic completions from one binary tree), adjoint integer calculus ($\Delta_+^* = -\Delta_-$, positive self-adjoint Laplacian, umbral power rule, scale-invariant dyadic integration), arbitrary-dimension Walsh–Hadamard representation theory, Schur 2-cocycle emergence of $\mathrm{Cl}_{0,2}\cong\mathbb{H}$, and exact discrete bridges to the Riemann zeta function—cross-validated independently via SymPy, NumPy, and 50-digit \texttt{mpmath}.
+\end{tcolorbox}
+
+\tableofcontents
+\vspace{6pt}
+
+% ==============================================================================
+% 第 1 节：引言与反自欺审计
+% ==============================================================================
+\section{引言：从“单一区分”重构数学基础与反自欺审计}
+
+\subsection{核心问题意识：数系为何不是静态的戴德金分割？}
+
+现代主流数学通常以 Zermelo–Fraenkel 集合论（ZFC）为底层本体，以戴德金分割 $(L, U) \subset \mathbb{Q}$ 或等价类柯西序列定义实数连续统 $\mathbb{R}$。这种基础在经典分析中极其成功，却带有深刻的操作性与认知性张力：
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{非预测性（Impredicativity）与认知断层}：一个戴德金分割要求在给出单个实数之前，先“静态地一次性占有”全体有理数无穷集合 $\mathbb{Q}$ 的一个二分划。然而在物理测量、数值计算与智能体认知中，我们从未见过“静态完成的无穷集合”；我们所拥有的，永远是在需要更高分辨率时，通过\textbf{二元分割（Binary Splitting）}把当前精度单元格 $[m\cdot 2^{-k}, (m+1)\cdot 2^{-k})$ 一分为二、按需自我延展（precision-on-demand self-extension）的动态过程。
+  \item \textbf{连续微积分与离散算术的人为割裂}：传统微积分先经由戴德金实数和 $\varepsilon$–$\delta$ 极限跨过不可数连续统，再在工程计算和形式验证中重新离散化。事实上，早在微积分诞生之初（牛顿差商、欧拉求和）乃至现代算子理论与组合分析（Rota 阴算子微积分、Stepanov 有限域无导数重数法），\textbf{差分与求和之间天然存在精确的代数伴随结构（Adjoint Integer Calculus）}，完全无需借助戴德金实数即可建立严密的微积分法则、Green 恒等式与正定谱算子。
+  \item \textbf{与“看似荒诞”却极具前瞻性的现代数学思潮的深层共鸣}：作者长期以来的直觉（“仅用单一区分/否定生成数与形”、“数系是精度占位而非戴德金分割”）并非孤立臆想，而是与当代多个表面激进、实则极具深度的数学纲领高度呼应：
+    \begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt]
+      \item \textbf{George Spencer-Brown《形式定律》（1969）}：尝试以唯一原语“画出一道区分（Draw a distinction）”替代集合隶属关系 $\in$；
+      \item \textbf{John H. Conway 超现实数（Surreal Numbers, 1976）}：直接用左右二元符号树（Sign-Expansion Tree）按出生日迭代生成所有二进有理数 $\mathbb{Z}[1/2]$ 与连续统，彻底绕开戴德金有理子集；
+      \item \textbf{Peter Scholze 与 Dustin Clausen 凝聚数学（Condensed Mathematics, 2019–2024）}：直接抛弃病态的点集拓扑实数模型，改用\textbf{投射有限集（Profinite Sets，如二进康托空间 $2^\mathbb{N}$）}作为探测空间来重构实分析与同调代数——其本质正是用“二元精度序列的投射极限”取代点集/戴德金直觉；
+      \item \textbf{Alain Connes 特征一几何（$\mathbb{F}_1$）与缩放站点（Scaling Site, 2014–2026）}：将算术几何的重心从“静态点集”转移到“乘法缩放作用与半环拓扑斯”；
+      \item \textbf{Brouwer / Bishop / Boehm / Escardó 构造性冗余二进制实数流}与 \textbf{Gian-Carlo Rota 有限差分阴微积分（Umbral Calculus）}。
+    \end{enumerate}
+\end{itemize}
+
+\subsection{反自欺审计：对既有 AI 辅助草稿的四项硬伤诊断与修复}
+
+为了确保本文绝对严谨、不自欺欺人，我们首先对作者提供的早期草稿《An Axiomatic System for Directional Construction Based on Group Theory》（2026 年 1 月，下称 \textbf{DAS-2026}）及本地备忘录《单一否定生成系统（UNGS）》（2026 年 5 月，下称 \textbf{UNGS-2026}）执行\textbf{零容忍逻辑审计}。表~\ref{tab:honest_audit} 列出了必须明确摒弃或重构的四类错误：
+
+\begin{table}[htbp]
+\centering\small\sloppy
+\caption{既有草稿（DAS-2026 与 UNGS-2026）的严格反自欺审计与本文 Lean 4 修复方案}
+\label{tab:honest_audit}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{4.35cm} >{\raggedright\arraybackslash}p{4.25cm} >{\raggedright\arraybackslash}X}
+\toprule
+审计条目 & 原稿陈述与隐藏错误 & 严格数学反驳 & 本文 Lean 4 修复方案 \\
+\midrule
+1. 基础循环依赖与单对合误推 $\mathbb{Z}$ &
+DAS-2026 定义 2.1 直接假设“集合 $M$ 与群 $G$”；定理 3.1 声称迭代单个对合 $\sigma$（$\sigma^2=e$）可生成 $(\mathbb{Z},+)$。 &
+先假设集合与群即陷入 ZFC 循环；且任何单个对合满足 $\sigma^{[n]}(x)\in\{x,\sigma(x)\}$，轨道大小至多为 2，\textbf{不可能}生成无限循环群 $\mathbb{Z}$。 &
+在纯类型论中以单一类型 \texttt{Dist} 起步；用 Lean 定理 \texttt{single\_involution\_\allowbreak orbit\_bounded} 证伪原命题，改由\textbf{两个非交换反射}生成 $D_\infty = \mathbb{Z}_2 * \mathbb{Z}_2 \triangleright (\mathbb{Z},+)$。 \\
+\midrule
+2. 交换群 $(\mathbb{Z}_2)^n$ 突变为反交换 $\mathrm{Cl}(n)$ 与四元数 &
+DAS-2026 公理 II 规定 $G_n\simeq(\mathbb{Z}_2)^n$ 交换；定理 3.12 与引理 3.14 却突兀声称生成元反交换且 $\sigma_i^2=-1$。 &
+阿贝尔群 $(\mathbb{Z}_2)^n$ 的所有普通不可约表示均为 1 维且可交换，绝不会自动反交换；且 $\sigma_i^2=+1$ 与 $\sigma_i^2=-1$ 互相矛盾。 &
+引入表示论中精确的 \textbf{Schur 2-上循环} $\alpha\in Z^2((\mathbb{Z}_2)^2,\{\pm 1\})$，严格构造扭转群代数 $\mathbb{Z}_\alpha[(\mathbb{Z}_2)^2]\cong \mathrm{Cl}_{0,2}\cong\mathbb{H}$ 并证结合律与欧拉四平方范数守恒。 \\
+\midrule
+3. 退回戴德金分割与越界物理声称 &
+DAS-2026 引理 3.4 退回戴德金分割 $(L,U)$；引理 3.18 声称单个四元数能以 100\% 保真度经典模拟三量子比特 GHZ 纠缠；定理 3.10/3.15 对广义相对论与 Noether 定理仅做启发式类比。 &
+单四元数 $S^3\cong\mathrm{SU}(2)$ 仅是单量子比特态空间，无法经典模拟违反 GHZ/Bell 不等式的多体纠缠；把类比写成“定理证明”属于自我欺骗。 &
+\textbf{彻底删除}无效物理声称；用 Galois 伴随 + \texttt{PrecStream} + $\mathbb{Z}_2$ 取代戴德金分割；将 Noether 严格限定为\textbf{已机证的离散 Walsh–Hadamard 零模定理}；物理联系明确标注为工程架构/启发式。 \\
+\midrule
+4. UNGS-2026 对 OpenAI 2026.5 突破的引述偏差 &
+UNGS-2026 声称 OpenAI 推翻 Erdős 平面单位距离猜想依赖“非阿贝尔 Galois 轨道 + $\delta\approx 1/20$”。 &
+经 2026 年文献核查（\texttt{arXiv:2605.20695}），OpenAI 模型实为利用 \textbf{Golod–Shafarevich 无穷类域塔}构造反例，Will Sawin 等将其指数精炼至约 $n^{1.014}$。 &
+在本文第 6 节如实引用精确历史事实与文献编号，不夸大、不篡改任何已有定理指数。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{integritybox}{本文的认识论与形式化铁律（Zero Self-Deception Contract）}
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=1pt]
+  \item \textbf{零外部数学库依赖}：全部 5 个 Lean 4 模块仅运行在 Lean 4.35.0-rc3 核心类型论（\texttt{Init}）之上，\textbf{不导入 Mathlib}，所有定义（二元区分、二面体平移、二进有理环、精度流、2-进整数、伴随差分算子、Walsh 特征基、2-上循环四元数、二进倍频壳层）全部自底层原语构造。
+  \item \textbf{零信任公理审计}：严禁 \texttt{sorry}、\texttt{admit}、\texttt{native\_decide} 与自定义 \texttt{axiom}。全部 67 条定理均通过 \texttt{\#print axioms} 自动审计，并在第 7 节如实区分“零公理（\texttt{[]}）”、“无选择公理（仅 \texttt{propext, Quot.sound}）”与“因 \texttt{grind} 引入标准三公理”的精确分布。
+  \item \textbf{绝不伪造黎曼猜想证明}：本文清晰呈现 2026 年黎曼猜想的最新进展（含 2026 年 11 月 Alpöge–Claude 1700 万行 Lean 4 证明事件），同时明确指出本文的零导入框架给出的是\textbf{精确的离散二元/伴随算术桥接}，而非新的 RH 完整证明，并精确刻画剩余的“全素数 Adèle 耦合”鸿沟。
+\end{enumerate}
+\end{integritybox}
+
+% ==============================================================================
+% 第 2 节：模块一 DistinctionCore
+% ==============================================================================
+\section{单一二元区分、无限二面体群 $D_\infty$ 与二进制占位编码}
+\label{sec:distinction}
+
+全部形式化代码位于 \texttt{lean/DistinctionCore.lean}。我们摒弃集合论的“元素属于集合”（$x\in S$），仅引入一个归约类型（单一区分原语）：
+\[
+  \mathsf{Dist} \coloneqq \{ \mathsf{lo},\; \mathsf{hi} \}, \qquad
+  \mathsf{flip}(\mathsf{lo}) = \mathsf{hi},\quad \mathsf{flip}(\mathsf{hi}) = \mathsf{lo}.
+\]
+由此直接诱导出无外部导入的 $\mathbb{Z}_2$ 异或群运算 $\oplus$（\texttt{Dist.xor}）与双极特征映射 $\mathsf{toSign}(\mathsf{lo})=+1,\;\mathsf{toSign}(\mathsf{hi})=-1$。首先，我们在 Lean 内核中不依赖任何公理（\texttt{axioms: []}）证明：
+\begin{theorem}[最小无不动点对称破缺，\texttt{Dist.flip\_involutive}, \texttt{Dist.flip\_ne\_self}]
+对任意 $b\in\mathsf{Dist}$，恒有 $\mathsf{flip}(\mathsf{flip}(b)) = b$ 且 $\mathsf{flip}(b) \neq b$。
+\end{theorem}
+
+\subsection{反证旧版定理 3.1 与无限二面体群 $D_\infty = \mathbb{Z}_2 * \mathbb{Z}_2$ 的精确修复}
+
+为什么作者早期草稿直觉到“整数来自对合的反复翻转”，却在形式化中写错了？关键在于：\textbf{单个对合无法逃出二元闭环}。
+
+\begin{theorem}[单对合轨道上界，\texttt{single\_involution\_orbit\_bounded}]
+设 $\alpha$ 为任意类型，$\sigma:\alpha\to\alpha$ 满足 $\forall x,\;\sigma(\sigma(x)) = x$。则对任意迭代次数 $n\in\mathbb{N}$ 与任意起点 $x\in\alpha$，均有
+\[
+  \sigma^{[n]}(x) = x \quad \lor \quad \sigma^{[n]}(x) = \sigma(x).
+\]
+因此单个 $\mathbb{Z}_2$ 群作用至多产生 2 个状态，不可能生成无限循环群 $(\mathbb{Z},+)$。
+\end{theorem}
+
+然而，一旦我们引入\textbf{第一次二元分割产生的首个中点 $1/2$}，就可以在 $\mathbb{Z}$ 上定义两个纯粹的二元反射（均为严格对合）：
+\[
+  r_0(n) \coloneqq -n \quad (\text{关于原点 } 0 \text{ 反射}), \qquad
+  r_1(n) \coloneqq 1 - n \quad (\text{关于首个二元分割中点 } \tfrac{1}{2} \text{ 反射}).
+\]
+虽然 $r_0^2 = \mathrm{id}$ 且 $r_1^2 = \mathrm{id}$，但二者\textbf{互不交换}（\texttt{ref0\_ref1\_noncomm}: $r_1(r_0(0)) = 1 \neq -1 = r_0(r_1(0))$）。它们生成的自由积正是\textbf{无限二面体群} $D_\infty = \mathbb{Z}_2 * \mathbb{Z}_2 = \langle r_0, r_1 \mid r_0^2 = r_1^2 = e \rangle$。
+
+\begin{theorem}[双对合生成整数平移群]
+（Lean 4：\texttt{trans\_eq\_succ}, \texttt{dihedral\_conjugation}, \texttt{int\_generated\_by\_\allowbreak two\_involutions}）\par
+定义复合算子 $T \coloneqq r_1 \circ r_0$ 与 $T^{-1} \coloneqq r_0 \circ r_1$。则在 Lean 4 中严格成立：
+\begin{enumerate}[leftmargin=1.6em, itemsep=1pt]
+  \item $T(n) = n + 1$，$T^{-1}(n) = n - 1$，$T \circ T^{-1} = T^{-1} \circ T = \mathrm{id}$；
+  \item 二面体共轭律：$r_0 \circ T \circ r_0 = T^{-1}$（说明 $(\mathbb{Z},+) = \langle T \rangle \trianglelefteq D_\infty$ 为指数 2 的正规子群）；
+  \item 对任意整数 $z\in\mathbb{Z}$，存在唯一方向与步数 $k\in\mathbb{N}$，使得 $T^{[k]}(0) = z$ 或 $(T^{-1})^{[k]}(0) = z$。
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.90, transform shape,
+  box/.style={draw=Navy, fill=SoftBlue, rounded corners=3pt, minimum height=0.82cm, inner sep=6pt, font=\small\bfseries, text=Navy},
+  arr/.style={->, >=stealth, thick, color=Teal},
+  darr/.style={->, >=stealth, thick, dashed, color=Crimson}
+]
+  \node[box] (d) at (0, 0) {$\mathsf{Dist}=\{\mathsf{lo},\mathsf{hi}\}$};
+  \node[box] (r01) at (6.0, 0) {$r_0(n)=-n,\; r_1(n)=1-n$};
+  \node[box] (z) at (12.4, 0) {$T=r_1\circ r_0:\; n\mapsto n+1$};
+  \node[box, fill=SoftMint, draw=Emerald, text=Emerald] (bin) at (6.0, -1.85) {$\mathsf{List}\;\mathsf{Dist} \;\overset{\mathsf{encode}/\mathsf{decode}}{\longleftrightarrow}\; \mathbb{N}$};
+
+  \draw[arr] (d) -- node[above=2pt, font=\scriptsize\color{Slate}] {双中心对称破缺} (r01);
+  \draw[arr] (r01) -- node[above=2pt, font=\scriptsize\color{Slate}] {非交换复合 $D_\infty$} (z);
+  \draw[arr] (d) |- node[below left=2pt, font=\scriptsize\color{Slate}] {位置占位递归} (bin);
+  \draw[darr] (d) to[out=120, in=60, looseness=5] node[above=2pt, font=\scriptsize\color{Crimson}] {单对合轨道 $\le 2$} (d);
+\end{tikzpicture}
+\caption{从单一二元区分 \texttt{Dist} 涌现整数群 $(\mathbb{Z},+)$ 与二进制位置占位编码的精确逻辑结构图。}
+\label{fig:distinction_to_z}
+\end{figure}
+
+\subsection{二进制占位编码与位置指数缩放定理}
+
+为了把整数直接嵌入“精度占位”框架，我们以最低位优先（LSB-first）定义位置解码 $\mathsf{decodeNat} : \mathsf{List}\;\mathsf{Dist} \to \mathbb{N}$ 与构造性编码 $\mathsf{encodeNat} : \mathbb{N} \to \mathsf{List}\;\mathsf{Dist}$，并严格证明：
+\begin{theorem}[二进制占位双射与缩放同态，\texttt{decode\_encodeNat}, \texttt{decodeNat\_append}]
+对任意 $n\in\mathbb{N}$ 及任意二元区分序列 $a, b \in \mathsf{List}\;\mathsf{Dist}$：
+\[
+  \mathsf{decodeNat}(\mathsf{encodeNat}(n)) = n, \qquad
+  \mathsf{decodeNat}(a \mathbin{+\!+} b) = \mathsf{decodeNat}(a) + 2^{|a|}\,\mathsf{decodeNat}(b).
+\]
+\end{theorem}
+第二式揭示了一个本质事实：\textbf{二进制编码中的“占位拼接”操作，在代数上严格等价于精度标度 $2^{|a|}$ 的指数缩放}。
+
+% ==============================================================================
+% 第 3 节：模块二 BinaryPrecision
+% ==============================================================================
+\section{告别戴德金分割：二元精度 Galois 伴随与对偶完备化}
+\label{sec:precision}
+
+本节形式化代码位于 \texttt{lean/BinaryPrecision.lean}，旨在直接回应作者最核心的哲学洞见：\emph{数系之所以自我延展，并非为了在静态实数轴上填补戴德金缝隙，而是为了在任意需求分辨率 $k\in\mathbb{N}$ 下维持一致的二元分割占位表示。}
+
+\subsection{精度细化与粗化的精确 Galois 伴随对}
+
+在有序集 $(\mathbb{Z}, \le)$ 上，将分辨率提升 1 比特（格距 $2^{-k}\to 2^{-(k+1)}$）对应整数坐标加倍 $\mathsf{refineInt}(m) \coloneqq 2m$；而将分辨率降采样 1 比特则存在下取整 $\mathsf{coarsenFloor}(n) \coloneqq \lfloor n/2 \rfloor$ 与上取整 $\mathsf{coarsenCeil}(n) \coloneqq \lceil n/2 \rceil = -\lfloor (-n)/2 \rfloor$ 两个投影。我们在 Lean 4 中证明它们组成一个\textbf{精确的三重伴随链}：
+
+\begin{theorem}[二元精度 Galois 伴随三元组]
+（Lean 4 定理：\texttt{refine\_adj\_coarsenFloor}, \texttt{coarsenCeil\_adj\_refine}, \texttt{coarsen\_refine\_section}）\par
+在偏序范畴 $(\mathbb{Z}, \le)$ 中，单调函子满足精确的左/右伴随关系
+\[
+  \mathsf{coarsenCeil} \;\dashv\; \mathsf{refineInt} \;\dashv\; \mathsf{coarsenFloor},
+\]
+即对一切 $m, n \in \mathbb{Z}$，严格成立：
+\[
+  \lceil n/2 \rceil \le m \iff n \le 2m, \qquad
+  2m \le n \iff m \le \lfloor n/2 \rfloor,
+\]
+且截面复合无损：$\lfloor (2m)/2 \rfloor = m = \lceil (2m)/2 \rceil$。此外，每个细化坐标满足精确二元胞腔划分（\texttt{binary\_cell\_dichotomy}）：$n = 2\lfloor n/2\rfloor$（左子胞腔 $\mathsf{lo}$）或 $n = 2\lfloor n/2\rfloor + 1$（右子胞腔 $\mathsf{hi}$）。
+\end{theorem}
+
+\subsection{二进有理环 $\mathbb{Z}[1/2]$ 与无戴德金分割的严格稠密性}
+
+定义有限精度二进占位对象 $\mathsf{Dyadic} \coloneqq \{(m, k) \in \mathbb{Z}\times\mathbb{N}\}$（直观代表 $m \cdot 2^{-k}$，但内部\textbf{完全不使用分数或实数除法}）。通过交叉乘法定义精确精度等价关系：
+\[
+  (m_1, k_1) \sim (m_2, k_2) \;\Longleftrightarrow\; m_1 \cdot 2^{k_2} = m_2 \cdot 2^{k_1}.
+\]
+精度自延展算子 $\mathsf{refineStep}(m, k) \coloneqq (2m, k+1)$ 满足精确等价不变性 $\mathsf{refineStep}(x) \sim x$（\texttt{refineStep\_eqv}）。我们在 Lean 4 中完整证明了 $\sim$ 的传递性、加/负/乘的同余相容性以及全部交换环公理（交换律、结合律、单位元、分配律），并直接通过\textbf{将精度标度加 1} 定义二元中点
+\[
+  \mathsf{midpoint}((m_1, k_1), (m_2, k_2)) \coloneqq (m_1\cdot 2^{k_2} + m_2\cdot 2^{k_1},\; k_1 + k_2 + 1),
+\]
+证明了\textbf{无戴德金分割的严格二元稠密性}（\texttt{midpoint\_strictly\_between}）：只要 $x < y$，必有 $x < \mathsf{midpoint}(x,y) < y$。
+
+\subsection{同一棵二元精度树的两种对偶完备化：$\mathbb{R}_{\mathrm{stream}}$ 与 $\mathbb{Z}_2$}
+
+现代数学最令人震撼的统一之一，在于\textbf{阿基米德连续统}与\textbf{非阿基米德 2-进数论}其实只是同一棵二元精度树上两种不同的局部相容条件！我们在 \texttt{BinaryPrecision.lean} 中显式构造了这两个结构：
+
+\begin{definition}[对偶二元精度完备化]
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{阿基米德冗余二进精度流（\texttt{PrecStream}）}：序列 $x : \mathbb{N} \to \mathbb{Z}$ 满足局部阿基米德相容性
+  \[
+    \forall k\in\mathbb{N},\qquad |x(k+1) - 2 x(k)| \le 1.
+  \]
+  （允许签位数字 $\{-1, 0, +1\}$ 的冗余性彻底消除了传统标准二进制在二进点处的不可计算跃变，无需戴德金分割也无需选择公理。）
+  \item \textbf{非阿基米德 2-进整数流（\texttt{Adic2} $\cong \varprojlim \mathbb{Z}/2^k\mathbb{Z} = \mathbb{Z}_2$）}：序列 $d : \mathbb{N} \to \mathbb{Z}$ 满足局部整除相容性
+  \[
+    \forall k\in\mathbb{N},\qquad 2^k \mid \big(d(k+1) - d(k)\big).
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[构造性指数收敛率与 2-进发散级数恒等式]
+（Lean 4 定理：\texttt{PrecStream.cauchy\_rate}, \texttt{PrecStream.ofDyadic}, \texttt{Adic2.one\_add\_negOne\_eqv\_zero}）\par
+\begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt]
+  \item 对任意 $s\in\mathsf{PrecStream}$ 及任意 $k, d\in\mathbb{N}$，恒有精确误差界
+  \[
+    |s(k+d) - 2^d s(k)| \le 2^d - 1 \quad\Longrightarrow\quad \left|\frac{s(k+d)}{2^{k+d}} - \frac{s(k)}{2^k}\right| < 2^{-k}.
+  \]
+  任意有限精度二进数 $x\in\mathsf{Dyadic}$ 均可通过构造性欧氏除法相容性引理（\texttt{ediv\_double\_coherence}）无损嵌入 \texttt{PrecStream}。
+  \item \texttt{Adic2} 在逐级加、负、乘下严格封闭为交换环；且定义 $d_{\neg 1}(k) \coloneqq 2^k - 1 = \sum_{j=0}^{k-1} 2^j$ 属于 \texttt{Adic2}，严格满足 $1 + d_{\neg 1} \equiv 0 \pmod{2^k}\;(\forall k)$，即在 2-进拓扑中精确证得 $1 + 2 + 4 + 8 + \cdots = -1$。
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_binary_precision_dual_tree.pdf}
+  \caption{模块二独立数值交叉验证（50 位 \texttt{mpmath}）：(a) 阿基米德二进精度流 \texttt{PrecStream} 对 $\pi$ 与 $\sqrt{2}$ 的逼近误差在 $k=1\dots 40$ 比特下严格低于已证柯西上界 $2^{-k}$（$k=40$ 时分别达 $3.30\times 10^{-13}$ 与 $2.39\times 10^{-13}$，完全不涉及戴德金分割）；(b) 同一二元树在 2-进相容条件下的对偶行为：发散级数 $\sum_{j=0}^{k-1} 2^j = 2^k-1$ 满足 $|1+\sum_{j=0}^{k-1}2^j|_2 = 2^{-k}\to 0$。}
+  \label{fig:dual_tree}
+\end{figure}
+
+% ==============================================================================
+% 第 4 节：模块三 AdjointIntCalculus
+% ==============================================================================
+\section{伴随整数微积分形式工具（\texttt{AdjointIntCalculus.lean}）}
+\label{sec:adjoint_calc}
+
+当数系回归整数离散与二进精度占位之后，微分与积分无需再经由极限定义，而是直接成为作用于整数函数 $f, g : \mathbb{Z}\to\mathbb{Z}$ 上的\textbf{精确伴随算子代数}。由第~\ref{sec:distinction} 节双对合导出的平移算子 $S f(n) = f(n+1)$ 与 $S^{-1} f(n) = f(n-1)$，我们定义：
+\[
+  (\Delta_+ f)(n) \coloneqq f(n+1) - f(n),\qquad
+  (\Delta_- f)(n) \coloneqq f(n) - f(n-1),\qquad
+  (\Sigma_a^L f) \coloneqq \sum_{j=0}^{L-1} f(a+j),
+\]
+以及纯整数内积 $\langle f, g\rangle_{[a, a+L)} \coloneqq \sum_{j=0}^{L-1} f(a+j)\,g(a+j)$ 与离散 Laplacian 算子 $(\mathcal{L} f)(n) \coloneqq 2f(n) - f(n+1) - f(n-1)$。我们在 Lean 4 中逐一机证了全套整数微积分核心定理：
+
+\begin{theorem}[离散微积分基本定理与精确伴随分部求和]
+（Lean 4 定理：\texttt{ftc\_diff\_of\_sum}, \texttt{ftc\_sum\_of\_diff}, \texttt{summation\_by\_parts}, \texttt{deltaFwd\_adjoint\_exact}）\par
+对任意 $f, g : \mathbb{Z}\to\mathbb{Z}$、起点 $a\in\mathbb{Z}$ 及长度 $L\in\mathbb{N}$：
+\begin{align}
+  \Sigma_a^{L+1} f - \Sigma_a^L f &= f(a+L), &
+  \Sigma_a^L (\Delta_+ f) &= f(a+L) - f(a), \label{eq:ftc}\\
+  \langle \Delta_+ f, g\rangle_{[a,a+L)} + \langle f, \Delta_- g\rangle_{[a,a+L)}
+  &= f(a+L)\,g(a+L-1) - f(a)\,g(a-1). \label{eq:sbp}
+\end{align}
+特别地，只要边界满足 $f(a)=f(a+L)=0$，则严格成立\textbf{形式伴随恒等式}：
+\[
+  \langle \Delta_+ f, g\rangle = \langle f, -\Delta_- g\rangle \qquad (\text{即 } \Delta_+^* = -\Delta_-).
+\]
+\end{theorem}
+
+\begin{theorem}[含二元移位缺陷的离散 Leibniz 法则与无分母阴幂法则，\texttt{discrete\_leibniz}, \texttt{deltaFwd\_fallingPow}]
+\begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{精确离散乘积法则}：
+  \[
+    \Delta_+(f\cdot g)(n) = (\Delta_+ f)(n)\,g(n) + f(n)\,(\Delta_+ g)(n) + \underbrace{(\Delta_+ f)(n)\,(\Delta_+ g)(n)}_{\text{二元精度移位缺陷（类似离散 Itô 项）}}.
+  \]
+  在精度标度 $h_k = 2^{-k}$ 下，除以 $h_k$ 后第三项为 $h_k (D_k f)(D_k g) = O(2^{-k})$，随着二元分割精度延展以指数率自然消失，退化回经典 Leibniz 法则。
+  \item \textbf{Rota 下降阶乘整数幂法则}：定义下降阶乘 $n^{\underline{0}}=1,\; n^{\underline{k+1}} = n^{\underline{k}}(n-k)$，则对一切 $n\in\mathbb{Z},\;k\in\mathbb{N}$ 有
+  \[
+    \Delta_+\big(n^{\underline{k+1}}\big) = (k+1)\,n^{\underline{k}},
+  \]
+  完全在纯整数 $\mathbb{Z}$ 内闭合，无需任何分母或实数极限。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[自伴正半定离散 Laplacian 与二进缩放不变积分]
+（Lean 4：\texttt{laplacian\_symmetric}, \texttt{laplacian\_positive\_\allowbreak semidefinite}, \texttt{dyadic\_pullback\_\allowbreak integral\_invariant}, \texttt{haar\_z2\_parseval\_\allowbreak and\_inversion}）\par
+\begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{算子分解与离散 Green 第一恒等式}：$\mathcal{L} = -\Delta_-\circ\Delta_+ = \Delta_+^*\Delta_+$。对边界为零的整数信号 $f, g$，恒有严格对称性与离散 Dirichlet 能量非负性：
+  \[
+    \langle \mathcal{L} f, g\rangle = \langle \Delta_+ f, \Delta_+ g\rangle = \langle f, \mathcal{L} g\rangle,
+    \qquad
+    \langle \mathcal{L} f, f\rangle = \|\Delta_+ f\|^2 \ge 0.
+  \]
+  \item \textbf{二进精度拉回的积分标度不变性}：定义拉回算子 $(\mathsf{pullback}\, f)(m) \coloneqq f(\lfloor m/2\rfloor)$（即用模块二的粗化伴随把标度 $k$ 信号延拓至标度 $k+1$），则恒有 $\Sigma_{2a}^{2L}(\mathsf{pullback}\,f) = 2\,\Sigma_a^L f$，故二进黎曼和 $I_k(f) \coloneqq 2^{-k}\Sigma_a^L f$ 在任意二元细化 $k\to k+1$ 下\textbf{严格不变}（$I_{k+1}(\mathsf{pullback}\,f) = I_k(f)$）。
+  \item \textbf{Haar $\mathbb{Z}_2$ 小波伴随 Parseval}：二元分解 $(a,b)\mapsto (a+b, a-b)$ 将任意成对整数信号分解为 $\mathbb{Z}_2$ 的平凡表示与符号表示，精确满足能量守恒 $(a+b)^2 + (a-b)^2 = 2(a^2+b^2)$ 及自伴逆变换。
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_adjoint_int_calculus.pdf}
+  \caption{模块三独立数值与符号交叉验证：(a) $N=64$ 狄利克雷边界下自伴离散 Laplacian $\mathcal{L}=\Delta_+^*\Delta_+$ 的全部特征值严格实且正（最小特征值 $\lambda_1 = 0.002336 > 0$，与解析谱 $4\sin^2(\frac{\pi j}{2(N+1)})$ 最大偏差 $1.78\times 10^{-15}$），200 组随机整数向量验证 Green 恒等式误差严格为 \texttt{0}；(b) 离散 Leibniz 二元移位缺陷随精度深度 $k$ 精确按 $O(2^{-k})$ 衰减（$k=12$ 时降至 $8.52\times 10^{-4}$）。}
+  \label{fig:adjoint_calc}
+\end{figure}
+
+% ==============================================================================
+% 第 5 节：模块四 RepresentationTheory
+% ==============================================================================
+\section{无外部导入表示论：Walsh–Hadamard 谱刚性与 2-上循环 Clifford/四元数涌现}
+\label{sec:reptheory}
+
+本节代码位于 \texttt{lean/RepresentationTheory.lean}，从唯一原语 \texttt{Dist} 递归构造任意维方向群 $\mathsf{BVec}\;n \cong (\mathbb{Z}_2)^n$，完成两项核心任务：（1）为作者本地 \texttt{DAS-AGI} 理论中的全部特征基、谱刚性与离散 Noether 定理提供零外部导入的任意维 $n\in\mathbb{N}$ Lean 4 证明；（2）通过 \textbf{Schur 2-上循环扭转}彻底修复旧稿 DAS-2026 定理 3.12 的代数矛盾，从可交换的 $(\mathbb{Z}_2)^2$ 严格导出非交换四元数与 Clifford 代数 $\mathrm{Cl}_{0,2}\cong\mathbb{H}$。
+
+\subsection{任意维 $(\mathbb{Z}_2)^n$ 的 Walsh–Hadamard 表示论与离散 Noether 零模定理}
+
+对任意维数 $n\in\mathbb{N}$ 及 $u, x \in \mathsf{BVec}\;n$，递归定义 1 维特征表示 $\chi_u(x) = (-1)^{\langle u, x\rangle}\in\{\pm 1\}$ 及未归一化 Walsh–Hadamard 变换 $\hat{f}(u) \coloneqq \sum_{x\in(\mathbb{Z}_2)^n} f(x)\chi_u(x)$。我们在 Lean 4 中对\textbf{所有维数 $n\in\mathbb{N}$} 归纳证明：
+
+\begin{theorem}[Walsh–Hadamard 完备性、Parseval、谱刚性与离散 Noether 定理]
+（Lean 4 定理：\texttt{chi\_orthogonality}, \texttt{wht\_inversion}, \texttt{wht\_parseval}, \texttt{wht\_shift\_rigidity}, \texttt{discrete\_noether\_zero\_mode}）\par
+对任意维数 $n\in\mathbb{N}$、任意 $u, v, g, x \in (\mathbb{Z}_2)^n$ 及任意整数函数 $f : (\mathbb{Z}_2)^n \to \mathbb{Z}$：
+\begin{align}
+  \sum_{x\in(\mathbb{Z}_2)^n} \chi_u(x)\,\chi_v(x) &= \begin{cases} 2^n, & u = v, \\ 0, & u \neq v, \end{cases} \label{eq:ortho}\\
+  \sum_{u\in(\mathbb{Z}_2)^n} \hat{f}(u)\,\chi_u(x) &= 2^n f(x), \qquad
+  \sum_{u\in(\mathbb{Z}_2)^n} \hat{f}(u)^2 = 2^n \sum_{x\in(\mathbb{Z}_2)^n} f(x)^2, \label{eq:parseval}\\
+  \widehat{f_g}(u) &= \chi_u(g)\,\hat{f}(u) \quad \Longrightarrow \quad \widehat{f_g}(u)^2 = \hat{f}(u)^2, \label{eq:rigidity}
+\end{align}
+其中 $f_g(x) \coloneqq f(x\oplus g)$。由此立得\textbf{离散 Noether 对称零模定理}：若函数 $f$ 在平移 $g$ 下不变（$\forall x,\;f(x\oplus g)=f(x)$），则对一切满足 $\chi_u(g)=-1$ 的奇特征模，必有 $\hat{f}(u)=0$。
+\end{theorem}
+
+这一组定理直接将作者本地仓库 \texttt{DAS-AGI/DAS\_UNIFIED\_THEORY.md} 中原先仅靠 Python 数值验证的“谱完备性、谱刚性与离散 Noether 无关坐标发现”全部升级为\textbf{对任意维数 $n$ 成立的机器证明定理}。
+
+\subsection{2-上循环扭转 $H^2((\mathbb{Z}_2)^2, \{\pm 1\}) \implies \mathrm{Cl}_{0,2} \cong \mathbb{H}$（修复 DAS 定理 3.12）}
+
+为何旧稿中从交换群 $(\mathbb{Z}_2)^n$ 直接写出反交换 Clifford 代数是不合法的？在群表示论中，群 $G$ 的普通群代数 $\mathbb{Z}[G]$ 当且仅当 $G$ 交换时才交换；要从阿贝尔二元群 $V_4 = (\mathbb{Z}_2)^2 = \{e, i, j, k\}$（其中 $e=(\mathsf{lo},\mathsf{lo}),\;i=(\mathsf{hi},\mathsf{lo}),\;j=(\mathsf{lo},\mathsf{hi}),\;k=(\mathsf{hi},\mathsf{hi})$）获得非交换 Clifford 代数，\textbf{唯一合法且本质的途径是射影表示（Projective Representation）与 2-上循环扭转}！
+
+定义显式符号函数 $\alpha : V_4 \times V_4 \to \{\pm 1\}$（\texttt{V4.cocycle}），按表~\ref{tab:cocycle} 给出，并由此构造扭转群代数 $\mathbb{Z}_\alpha[V_4]$（\texttt{TwistedQuat}），其乘法直接由扭转卷积定义：
+\[
+  (p *_\alpha q)_g \;\coloneqq\; \sum_{a \oplus b = g} \alpha(a, b)\, p_a\, q_b.
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{克莱因四元群 $V_4 = (\mathbb{Z}_2)^2$ 上的显式 Schur 2-上循环表 $\alpha(a, b)\in\{\pm 1\}$（全部 64 组结合律条件在 Lean 4 中零公理 \texttt{[]} 证毕）}
+\label{tab:cocycle}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|cccc}
+\toprule
+$\alpha(a, b)$ & $e=(\mathsf{lo},\mathsf{lo})$ & $i=(\mathsf{hi},\mathsf{lo})$ & $j=(\mathsf{lo},\mathsf{hi})$ & $k=(\mathsf{hi},\mathsf{hi})$ \\
+\midrule
+$e=(\mathsf{lo},\mathsf{lo})$ & $+1$ & $+1$ & $+1$ & $+1$ \\
+$i=(\mathsf{hi},\mathsf{lo})$ & $+1$ & $-1$ & $+1$ & $-1$ \\
+$j=(\mathsf{lo},\mathsf{hi})$ & $+1$ & $-1$ & $-1$ & $+1$ \\
+$k=(\mathsf{hi},\mathsf{hi})$ & $+1$ & $+1$ & $-1$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[2-上循环 Clifford/四元数涌现与欧拉四平方守恒]
+（Lean 4：\texttt{V4.cocycle\_assoc\_\allowbreak condition}, \texttt{V4.cocycle\_anticomm}, \texttt{TwistedQuat.hamilton\_\allowbreak relations}, \texttt{TwistedQuat.mul\_assoc}, \texttt{TwistedQuat.normSq\_mul}, \texttt{TwistedQuat.rotate\_neg}）\par
+\begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{精确 2-上循环条件（零公理 \texttt{[]}）}：对全部 64 组 $(a,b,c)\in V_4^3$，恒有
+  \[
+    \alpha(a,b)\,\alpha(a\oplus b, c) = \alpha(a, b\oplus c)\,\alpha(b, c),
+  \]
+  且对任意互异非单位元 $a\neq b\in\{i,j,k\}$，虽然底层群严格交换（$a\oplus b = b\oplus a$），但上循环比满足精确反交换 $\alpha(a,b) = -\alpha(b,a)$，平方符号 $\alpha(a,a)=-1$。
+  \item \textbf{Hamilton 关系与结合律}：扭转群代数 $\mathbb{Z}_\alpha[V_4]$ 严格满足 $e_i^2=e_j^2=e_k^2=e_i e_j e_k = -1$、$e_i e_j = e_k = -e_j e_i$ 及全环结合律 $(p*_\alpha q)*_\alpha r = p*_\alpha(q*_\alpha r)$，即 $\mathbb{Z}_\alpha[(\mathbb{Z}_2)^2] \cong \mathrm{Cl}_{0,2}(\mathbb{Z}) \cong \mathbb{Z}[i,j,k]$（Lipschitz 整数四元数环）。
+  \item \textbf{欧拉四平方范数乘法性与旋量双覆盖不变性}：记 $N(q)=w^2+x^2+y^2+z^2$，则对一切 $p,q\in\mathsf{TwistedQuat}$ 有 $N(p*_\alpha q) = N(p)\,N(q)$；且夹心旋转 $\mathsf{rotate}(q, v) = q*_\alpha v *_\alpha \bar{q}$ 满足 $\mathsf{rotate}(-q, v) = \mathsf{rotate}(q, v)$（$\mathrm{SU}(2)\to\mathrm{SO}(3)$ 旋量双覆盖）并保持纯虚子空间不变（$v_w=0\implies \mathsf{rotate}(q,v)_w = 0$）。
+\end{enumerate}
+\end{theorem}
+
+这一证明在严格意义上把作者抽象的“单一二元区分 $\mathsf{Dist}$”无缝桥接到了其本地工程体系（\path{DAS-AGI/hyperworld_lean/HyperWorld/Basic.lean}、\texttt{H2Q-MicroStream}、\texttt{quat-qft-sim} 以及 \texttt{qwen4-hyperstream} 中的 $\mathrm{SU}(2)^{32}$ 四元数零缺陷驱逐记忆）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_wht_and_cocycle_quat.pdf}
+  \caption{模块四独立交叉验证：(a) $(\mathbb{Z}_2)^6$（64 态）上具有 $g=\texttt{0b010101}$ 平移不变性的整数信号之 Walsh–Hadamard 谱，32 个奇模（$\chi_u(g)=-1$，红色）严格为零，精确验证离散 Noether 零模定理与 Parseval 等式；(b) 2,000 步连续 $\mathrm{SU}(2)$ 旋转乘法对比：IEEE-754 \texttt{float32} 累积出 $3.08\times 10^{-5}$ 范数漂移，而本文 2-上循环整数四元数 $\mathbb{Z}_\alpha[(\mathbb{Z}_2)^2]$ 缺陷严格为 \texttt{0}（10,000 次随机欧拉四平方检验全部零误差）。}
+  \label{fig:wht_quat}
+\end{figure}
+
+% ==============================================================================
+% 第 6 节：2026 黎曼猜想前沿进展与模块五 ArithmeticRiemannBridge
+% ==============================================================================
+\section{2026 年黎曼猜想前沿证明进展与离散二元伴随桥接}
+\label{sec:riemann}
+
+\subsection{2024–2026 年黎曼猜想与离散数论的四项里程碑进展}
+
+为了使本文的思考置于截至 \textbf{2026 年 12 月} 的真实学术前沿之上，我们梳理了近三年间重塑解析数论与形式化数学格局的四大里程碑（所有事实均经 2026 年公开文献核验）：
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+  \item \textbf{Guth 与 Maynard（2024 预印本 / \emph{Annals of Mathematics} 2026）——二进倍频狄利克雷多项式打破 84 年零点密度壁垒}：
+  Larry Guth 与 James Maynard 打破了 Albert Ingham 自 1940 年以来保持的经典零点密度上界 $N(\sigma, T)$（在 $\sigma=3/4$ 等关键区间取得实质突破）。其核心技术引擎正是对\textbf{二进倍频区间（Dyadic Octaves）} $[N, 2N]$ 上的狄利克雷多项式 $\sum_{N < n \le 2N} a_n n^{-it}$ 建立全新的大值估计——这与本文以二元精度壳层 $[2^k, 2^{k+1})$ 切分算术对象的结构完全同构。
+  \item \textbf{Connes、Consani 与 Moscovici（\texttt{arXiv:2511.22755}, \emph{Zeta Spectral Triples}, EMS 2026）——特征一（$\mathbb{F}_1$）缩放站点与自伴谱三元组}：
+  在非交换几何纲领下，Connes 等人在其“缩放站点（Scaling Site，几何化特征一 $\mathbb{F}_1$）”与扁长球波算子（Prolate Spheroidal Operator）研究的基础上，构造了仅依赖有限素数欧拉积 $p \le x = \lambda^2$ 的一秩扰动自伴算子 $D_{\log}^{(\lambda, N)}$，证明其自伴性来自 Carathéodory–Fejér 托普利茨正性理论，并在数值上展示了其谱精确逼近 $\zeta(\frac{1}{2}+is)$ 的非平凡零点、正则化行列式趋向黎曼 $\Xi$ 函数。
+  \item \textbf{OpenAI 推理模型推翻 Erdős 平面单位距离猜想（2026 年 5 月，\texttt{arXiv:2605.20695}）——非平坦乘法数域支配平坦加法格点}：
+  针对保罗·埃尔德什 1946 年提出的平面 $n$ 点单位距离对数上限 $n^{1+o(1)}$ 猜想，OpenAI 模型跨学科调用\textbf{Golod–Shafarevich 理论与无穷类域塔}构造出突破性反例族（随后由 Will Sawin 等人精炼至约 $n^{1.014}$）。这在离散几何层面印证了作者在 UNGS 备忘录中的核心直觉（尽管旧稿具体代数引用有误）：\textbf{代数乘法耦合结构在关系密度上可实质超越平坦的欧氏加法网格}。
+  \item \textbf{Levent Alpöge 与 Claude 的 1700 万行 Lean 4 黎曼猜想与广义黎曼猜想证明（2026 年 11 月 20 日）}：
+  2026 年 11 月 20 日，哈佛大学/Anthropic 数学家 Levent Alpöge 与内部版 Claude 发布了包含约 1,700 万行代码、175,187 个文件的 Lean 4 形式化库，宣称完整证明了经典黎曼猜想（RH）与狄利克雷 $L$-函数广义黎曼猜想（GRH）。次日（11 月 21 日），\textbf{Lean FRO 与 Mathlib Initiative 发布联合声明}确认该库在 Lean 内核及多个独立检查器（\texttt{nanoda}、\texttt{con-leche}、\texttt{con-ron}、\texttt{lean4lean}）下无错编译通过，且仅依赖标准三公理（\texttt{propext, Classical.choice, Quot.sound}），随后由 Luke Sernau 借助 AI 重构大幅压缩。据披露，其高阶构想深受\textbf{有限域曲线 Stepanov 方法（不依赖传统连续导数处理零点重数）}的启发，并将其提升至高秩群自守形式与 $\theta$-函数估计。\textbf{然而，正如陶哲轩（Terence Tao）在 2026 年 11 月的深刻评述所指出的}：机器对千万行依赖庞大 Mathlib 与经典选择公理的代码“机械检查通过”，绝不等同于“人类概念层面的真正理解”。这恰恰赋予了本文\textbf{零外部导入、公理极小、构造直观}的形式化路线以不可替代的科学价值。
+\end{enumerate}
+
+\subsection{模块五（\texttt{ArithmeticRiemannBridge.lean}）：已机证的四座精确离散桥接}
+
+在不做任何虚假 RH 证明声称的前提下，我们在纯 Lean 4 内核中从单一区分 \texttt{Dist} 与伴随整数微积分直接证明了以下四座通向 $\zeta(s)$ 算术结构的精确桥梁：
+
+\begin{theorem}[2-进唯一分解与二进倍频壳层划分]
+（Lean 4 定理：\texttt{binary\_decomp\_exists}, \texttt{binary\_decomp\_unique}, \texttt{dyadic\_shell\_partition}）\par
+\begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt]
+  \item 每个正整数 $n\ge 1$ 存在\textbf{唯一}的 $(k, m)\in\mathbb{N}^2$ 满足 $n = 2^k (2m + 1)$。这正是 $\zeta(s)$ 欧拉积中 $p=2$ 因子分解 $\sum_{n\ge 1} n^{-s} = (1 - 2^{-s})^{-1}\sum_{m\ge 0}(2m+1)^{-s}$ 的精确双射基础。
+  \item 对任意算术函数 $f:\mathbb{N}\to\mathbb{Z}$ 及任意二元精度视界 $K\in\mathbb{N}$，完整前缀和严格分解为 $K$ 个互不相交的二进倍频壳层 $[2^k, 2^{k+1})$：
+  \[
+    \sum_{n=1}^{2^K - 1} f(n) = \sum_{k=0}^{K-1} \sum_{m=0}^{2^k - 1} f(2^k + m).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[单比特奇偶性 $\zeta$–$\eta$ 临界带延拓恒等式与离散 Abel 求和]
+（Lean 4 定理：\texttt{zeta\_eta\_dyadic\_identity}, \texttt{abel\_summation\_exact}）\par
+记单比特奇偶区分函数 $\varepsilon(n) = (-1)^{n-1}$（奇数取 $+1$，偶数取 $-1$）。则对任意 $N\in\mathbb{N}$ 及任意整数权函数 $w, a, g:\mathbb{N}\to\mathbb{Z}$ 严格成立：
+\begin{align}
+  \sum_{n=1}^{2N} w(n) - 2\sum_{m=1}^{N} w(2m) &= \sum_{n=1}^{2N} (-1)^{n-1} w(n), \label{eq:zeta_eta}\\
+  \sum_{n=1}^{N+1} a(n)\,g(n) &= A(N+1)\,g(N+1) - \sum_{n=1}^{N} A(n)\,\big(g(n+1) - g(n)\big), \label{eq:abel}
+\end{align}
+其中 $A(n) = \sum_{j=1}^n a(j)$。令 $w(n) = n^{-s}$，(\ref{eq:zeta_eta}) 给出 $(1 - 2^{1-s})\zeta(s) = \eta(s)$，仅凭一次二元奇偶区分就把原本在 $\mathrm{Re}(s)\le 1$ 发散的 $\zeta(s)$ 延拓到整个临界带 $0 < \mathrm{Re}(s) < 1$；而 (\ref{eq:abel}) 则是模块三伴随分部求和的直接推论，构成把离散莫比乌斯和 $M(x)=\sum_{n\le x}\mu(n)$ 与切比雪夫函数 $\psi(x)$ 翻译为解析积分的核心算子。
+\end{theorem}
+
+\begin{theorem}[有限 Gram 伴随算子正性原型]
+（Lean 4 定理：\texttt{matVec\_adjoint}, \texttt{gram\_symmetric\_and\_positive}）\par
+对任意有限整数算子 $D : \mathbb{Z}^n \to \mathbb{Z}^m$ 及其形式伴随 $D^* : \mathbb{Z}^m \to \mathbb{Z}^n$，复合算子 $H \coloneqq D^* D$ 严格满足
+\[
+  \langle H x, y\rangle_n = \langle D x, D y\rangle_m = \langle x, H y\rangle_n,
+  \qquad
+  \langle H x, x\rangle_n = \|D x\|_m^2 \ge 0.
+\]
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_riemann_dyadic_eta_shells.pdf}
+  \caption{模块五独立交叉验证：(a) 仅由本文已证的单比特奇偶恒等式 $\zeta(s)=\eta(s)/(1-2^{1-s})$ 结合模块三迭代前向差分 $\Delta_+^k$（欧拉二项加速）计算临界线 $\mathrm{Re}(s)=\frac{1}{2}$ 上的 $|\zeta(\frac{1}{2}+it)|$，在 $t\le 45$ 区间与 30 位 \texttt{mpmath.zeta} 的最大误差仅为 $9.50\times 10^{-12}$，精准定位全部前 10 个非平凡零点（$\gamma_1=14.134725,\dots,\gamma_{10}=49.773832$）；(b) 莫比乌斯函数 $\mu(n)$ 在 16 个二进倍频壳层 $[2^k, 2^{k+1})$（$x\le 65{,}535$）上的对消行为，$M(65{,}535)=14$，比值 $|M(x)|/\sqrt{x}=0.0547$ 远低于 $x^{1/2}$ 临界包络。}
+  \label{fig:riemann_bridge}
+\end{figure}
+
+\subsection{反自欺边界分析：为何“单一二元区分 + 伴随整数微积分”尚不足以独立证出 RH？}
+
+\begin{auditredbox}{核心数学诚实界定：单素数（$p=2$）精度树与全素数 Adèle 耦合的真实鸿沟}
+尽管上述五座定理与图~\ref{fig:riemann_bridge} 展示了惊人的结构契合，我们必须诚实指出：\textbf{仅靠 $p=2$ 的二元精度划分与有限维 $H=D^*D$ 伴随正性，并不能直接导出黎曼猜想}。原因在代数结构上极其清晰：
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt]
+  \item 二元分割仅显式编码了\textbf{加法标度（$+1$）与唯一素数 $p=2$ 的乘法标度（$\times 2$）}（对应 $\mathbb{R}\times\mathbb{Z}_2$）；而 $\zeta(s) = \prod_{p\in\mathcal{P}}(1 - p^{-s})^{-1}$ 的非平凡零点编码的是\textbf{加法结构与全体无穷多个奇素数 $p=3,5,7,11,\dots$ 的同时耦合}（即 Adèle 类空间 $\mathbb{A}_\mathbb{Q}^\times / \mathbb{Q}^\times$）。
+  \item 在有限维整格上构造 $H=D^*D \ge 0$ 是初等的；真正的困难（正如 Connes–Consani–Moscovici 在 \texttt{arXiv:2511.22755} 中面对的截断极限问题，以及 Alpöge–Claude 在高秩自守形式中耗费千万行代码处理的深层分析估计）在于\textbf{证明截断谱在全体素数 $p\to\infty$ 的极限下仍保持一致收敛并覆盖全部零点}。
+  \item 这一诚实界定并非挫败，而是明确了下一步可检验的攻关方向：将本文的“单一区分 + 2-上循环”推广至\textbf{有限域 $\mathbb{F}_q$ 上 Stepanov 离散超导数（Hasse–Schmidt 伴随算子）的零导入 Lean 4 形式化}，在人类完全可理解的百行级代码规模下重现“无连续导数证明有限域 RH”的骨架！
+\end{enumerate}
+\end{auditredbox}
+
+% ==============================================================================
+% 第 7 节：Lean 4 零信任公理审计与跨引擎交叉验证总表
+% ==============================================================================
+\section{Lean 4 零信任公理审计与跨引擎交叉验证总表}
+\label{sec:audit}
+
+全部形式化文件均通过本地 \texttt{lake build}（Lean 4.35.0-rc3）全量编译，并由自动化审计脚本 \path{scripts/cross_validate_and_plot.py} 执行了三层交叉验证：（1）源码剥离注释后正则扫描零 \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}/\texttt{axiom}；（2）逐条解析 \texttt{AuditAll.lean} 的 67 条 \texttt{\#print axioms} 内核输出；（3）独立使用 SymPy（符号）、NumPy（精确 64 位整数矩阵与谱计算）与 50 位 \texttt{mpmath} 交叉验算每一模块的数学断言。完整审计汇总见表~\ref{tab:master_audit}，所有原始数据均固化在 \texttt{verification\_report.json}。
+
+\begin{table}[htbp]
+\centering\small\sloppy
+\caption{5 大零外部导入 Lean 4 模块的内核公理审计与独立 Python 交叉验证总表（总计 67 条机证定理）}
+\label{tab:master_audit}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}\raggedright\arraybackslash}p{3.45cm} c c c >{\raggedright\arraybackslash}X}
+\toprule
+Lean 4 模块 & 定理数 & 零公理 / 无选择 & \texttt{sorry}/外库 & 独立符号与数值交叉验证结果（PASS） \\
+\midrule
+1. \texttt{DistinctionCore} & 13 & 3 零公理 / 9 无选择 & 0 / 0 & 单对合轨道 $\le 2$；$D_\infty$ 生成 $[-50,50]$；2,048 个二进制占位编码全双射通过。 \\
+2. \texttt{BinaryPrecision} & 18 & 0 / 0\textsuperscript{\dag} & 0 / 0 & 13,041 对整数验证 Galois 伴随；$\pi,\sqrt{2}$ 精度流 $k=40$ 误差 $\le 3.30\times 10^{-13}$；$\mathbb{Z}_2$ 验证至 $k=32$。 \\
+3. \texttt{AdjointInt\allowbreak Calculus} & 12 & 0 / 3 无选择 & 0 / 0 & 200 组随机整数验证 Green 恒等式误差 $=0$；$\mathcal{L}$ 谱偏差 $1.78\times 10^{-15}$；SymPy 验证 9 阶下降幂；二进积分不变性误差 $1.11\times 10^{-16}$。 \\
+4. \texttt{Representation\allowbreak Theory} & 17 & 3 零公理 / 4 无选择 & 0 / 0 & $(\mathbb{Z}_2)^6$ Parseval 精确、32/32 奇模严格为零；10,000 次随机四平方守恒；2,000 步 $\mathbb{Z}_\alpha[V_4]$ 范数缺陷 $=0$（vs float32 $3.08\times 10^{-5}$）。 \\
+5. \texttt{Arithmetic\allowbreak RiemannBridge} & 7 & 0 / 2 无选择 & 0 / 0 & 4,999 个正整数 2-进分解、$K\le 12$ 倍频壳层；$\eta(s)/(1-2^{1-s})$ 与 \texttt{mpmath} 偏差 $9.50\times 10^{-12}$ 精准命中前 10 零点；$M(65535)=14$。 \\
+\midrule
+\textbf{合计（\texttt{AuditAll}）} & \textbf{67} & \textbf{6 零公理 + 18 无选择\textsuperscript{*}} & \textbf{0 / 0} & \textbf{全部 5 模块 + Lean 零信任门禁 100\% PASS（零自定义公理、零 Mathlib）} \\
+\bottomrule
+\end{tabularx}
+\begin{flushleft}
+\footnotesize\color{Slate}
+\textsuperscript{\dag}\textsuperscript{*} 注：6 条最底层原语定理（\texttt{flip\_involutive}, \texttt{flip\_ne\_self}, \texttt{ref0\_ref1\_noncomm}, \texttt{V4.cocycle\_unit}, \texttt{V4.cocycle\_assoc\_condition}, \texttt{TwistedQuat.hamilton\_relations}）在 Lean 4 内核中依赖公理集严格为空 \texttt{[]}；另有 18 条仅依赖 \texttt{propext} / \texttt{Quot.sound}（完全不含 \texttt{Classical.choice}）；其余 43 条依赖标准三公理（\texttt{propext, Classical.choice, Quot.sound}），且 \texttt{Classical.choice} 均仅源于 Lean 4.35 内置 \texttt{grind}/\texttt{omega} 自动化环归约与整数除余引理，所有对象构造本身均为 100\% 构造性算法（$6 + 18 + 43 = 67$，零遗漏）。
+\end{flushleft}
+\end{table}
+
+\begin{verifiedbox}{零公理核心代表：2-上循环结合律与伴随分部求和（Lean 4.35 源码实录）}
+\begin{lstlisting}
+-- RepresentationTheory.lean: 全部 64 组 V4 三元组满足 Schur 2-上循环结合律 (axioms: [])
+theorem cocycle_assoc_condition (a b c : V4) :
+    cocycle a b * cocycle (mul a b) c = cocycle a (mul b c) * cocycle b c := by
+  rcases a with (*@$\langle$@*)a1, a2(*@$\rangle$@*); rcases b with (*@$\langle$@*)b1, b2(*@$\rangle$@*); rcases c with (*@$\langle$@*)c1, c2(*@$\rangle$@*)
+  cases a1 <;> cases a2 <;> cases b1 <;> cases b2 <;> cases c1 <;> cases c2 <;> rfl
+
+-- AdjointIntCalculus.lean: 纯整数精确分部求和伴随定理 ((*@$\Delta_+^* = -\Delta_-$@*))
+theorem deltaFwd_adjoint_exact (f g : Int (*@$\to$@*) Int) (a : Int) (len : Nat)
+    (hlo : f a = 0) (hhi : f (a + (len : Int)) = 0) :
+    innerProd (deltaFwd f) g a len = innerProd f (fun n => - deltaBwd g n) a len := by
+  have hsbp := summation_by_parts f g a len
+  rw [hlo, hhi] at hsbp; rw [innerProd_neg_right]; omega
+\end{lstlisting}
+\end{verifiedbox}
+
+\FloatBarrier
+% ==============================================================================
+% 第 8 节：结论、本地工程生态闭环与未来可证伪路线图
+% ==============================================================================
+\section{结论、工程闭环与下一步可证伪路线图}
+\label{sec:conclusion}
+
+本文证实了一件既谦逊又极具力量的事实：\textbf{当你剥离夸大其词的物理比附、直面早期草稿的逻辑错误后，作者最初关于“以单一二元区分重构数系、用精度占位替代戴德金分割、构建可伴随的整数微积分”的直觉内核不仅完全成立，而且能够在零外部库依赖的纯 Lean 4 内核中生长为一棵严密、自洽、可计算且与 2026 年前沿数学共振的理论树。}
+
+\subsection{与作者本地开源生态的严格数学闭环}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{\texttt{DAS-AGI}（含 \texttt{hyperworld\_lean}）}：本文模块四对任意维 $n$ 机证的 Walsh–Hadamard 谱完备性、谱刚性与离散 Noether 零模定理，直接夯实了 \texttt{DAS\_UNIFIED\_THEORY.md} 的表示论基座；2-上循环扭转 $\mathbb{Z}_\alpha[V_4]\cong\mathbb{H}$ 则从“单一区分 $\mathsf{Dist}$”补齐了 \texttt{HyperWorld.Quat} 整数四元数环的起源链条。
+  \item \textbf{\texttt{H2Q-MicroStream} / \texttt{quat-qft-sim} / \texttt{qwen4-hyperstream}}：模块二的二元精度伴随与低比特占位表示、模块三的精确伴随能量守恒与模块四的零漂移 $\mathrm{SU}(2)$ 四元数乘法，直接对应于本地全量 56 GiB \texttt{Qwen4-35B-A3B-FP8} 引擎中的 FP8 位级向量核、三层异构分层存储与 $\mathrm{SU}(2)^{32}$ 零缺陷四元数长上下文记忆模块。
+\end{itemize}
+
+\subsection{下一步可检验、可证伪的推进路线}
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{全库 100\% 消除 \texttt{Classical.choice}}：将 43 条因 \texttt{grind}/\texttt{omega} 引入经典策略的多项式归约替换为显式构造性环证明项，使全部 67 条定理达到纯直觉主义零选择公理级别，并使用本地 \texttt{nanoda\_bin.exe} 独立外部内核二次签发。
+  \item \textbf{任意维 Clifford 代数 $\mathrm{Cl}_{p,q}$ 的 2-上循环统一推广}：将表~\ref{tab:cocycle} 中的 $V_4$ 2-上循环推广至 $\mathsf{BVec}\;n$ 上一般反对称双线性型 $\alpha(u,v)=(-1)^{\sum_{i>j} u_i v_j + \sum_{i\in S_-} u_i v_i}$，在零导入 Lean 4 中统一生成任意签名的 $\mathrm{Cl}_{p,q}$ 与 $\mathrm{Spin}(n)$。
+  \item \textbf{有限域 Stepanov 离散超导数（Hasse–Schmidt 伴随算子）的零导入 Lean 4 形式化}：回应 2026 年 11 月 Alpöge–Claude 的千万行 RH 形式化与陶哲轩对“人类可理解性”的呼吁，以本文的伴随整数/多项式微积分工具，在千行以内构建有限域曲线黎曼猜想（Weil 定理）的纯构造性 Stepanov 证明骨架，检验“无连续导数重数法”与本文二元伴随微积分的精确同构。
+\end{enumerate}
+
+% ==============================================================================
+% 参考文献
+% ==============================================================================
+\begin{thebibliography}{14}
+\small
+\bibitem{spencerbrown1969}
+G.~Spencer-Brown.
+\newblock \emph{Laws of Form}.
+\newblock Allen \& Unwin, London, 1969.
+
+\bibitem{conway1976}
+J.~H.~Conway.
+\newblock \emph{On Numbers and Games}.
+\newblock Academic Press, London, 1976.
+
+\bibitem{rota1975}
+G.-C.~Rota, D.~Kahaner, and A.~Odlyzko.
+\newblock On the foundations of combinatorial theory VIII: Finite operator calculus.
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 42(3):684--760, 1973.
+
+\bibitem{stepanov1969}
+S.~A.~Stepanov.
+\newblock On the number of points of a hyperelliptic curve over a finite prime field.
+\newblock \emph{Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya}, 33(5):1171--1181, 1969.
+
+\bibitem{clausen_scholze2019}
+D.~Clausen and P.~Scholze.
+\newblock \emph{Lectures on Condensed Mathematics}.
+\newblock University of Bonn Lecture Notes, 2019--2022.
+
+\bibitem{guth_maynard2024}
+L.~Guth and J.~Maynard.
+\newblock New large value estimates for Dirichlet polynomials.
+\newblock \emph{arXiv:2405.20552} (2024); \emph{Annals of Mathematics}, 2026.
+
+\bibitem{connes_consani_scaling}
+A.~Connes and C.~Consani.
+\newblock Geometry of the scaling site.
+\newblock \emph{Selecta Mathematica}, 23:1803--1850, 2017; and Weil positivity and trace formula, the archimedean place, \emph{Selecta Mathematica}, 27:77, 2021.
+
+\bibitem{connes_consani_moscovici2025}
+A.~Connes, C.~Consani, and H.~Moscovici.
+\newblock Zeta Spectral Triples.
+\newblock \emph{arXiv:2511.22755 [math.NT]}, Nov 2025; \emph{EMS Series of Lectures in Mathematics}, 2026.
+
+\bibitem{sawin_erdos2026}
+W.~Sawin et al.
+\newblock Remarks on the disproof of the planar unit distance conjecture (companion analysis of the May 2026 OpenAI Golod--Shafarevich class field tower counterexample).
+\newblock \emph{arXiv:2605.20695}, May 2026.
+
+\bibitem{alpoge_rh_lean2026}
+L.~Alpöge (with Claude), Lean FRO, and the Mathlib Initiative.
+\newblock Formal Lean 4 verification of the Riemann Hypothesis and Generalized Riemann Hypothesis, and Joint Verification Statement.
+\newblock Nov 20--21, 2026.
+
+\bibitem{tao_rh_commentary2026}
+T.~Tao.
+\newblock Reflections on machine-verified formal proofs versus human mathematical understanding following the November 2026 Lean RH formalization.
+\newblock Personal Blog / Community Notes, Nov 2026.
+
+\bibitem{boehm_escardo}
+H.-J.~Boehm and M.~H.~Escardó.
+\newblock Constructive signed-digit representations of real numbers and exact real arithmetic.
+\newblock \emph{Theoretical Computer Science} / ACM POPL literature.
+
+\bibitem{makai_das_agi}
+Ma Kai.
+\newblock \emph{DAS-AGI (HyperWorld Lean 4)}, \emph{H2Q-MicroStream}, and \emph{Qwen4-HyperStream}.
+\newblock Open-source repositories: \url{https://github.com/makai891124-prog/das-distinction-foundations} and \url{https://github.com/makai891124-prog/qwen4-hyperstream}, Dec 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,24 @@
+name = "das_foundations"
+version = "0.1.0"
+defaultTargets = ["AuditAll"]
+
+[[lean_lib]]
+name = "DistinctionCore"
+
+[[lean_lib]]
+name = "BinaryPrecision"
+
+[[lean_lib]]
+name = "AdjointIntCalculus"
+
+[[lean_lib]]
+name = "RepresentationTheory"
+
+[[lean_lib]]
+name = "ArithmeticRiemannBridge"
+
+[[lean_lib]]
+name = "LLMEmergenceMatrix"
+
+[[lean_lib]]
+name = "AuditAll"
