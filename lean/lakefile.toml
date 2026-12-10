@@ -30,4 +30,7 @@ name = "GodelEvolutionAndContinualAGI"
 name = "AutopoieticOrganismAndHDC"
 
 [[lean_lib]]
+name = "EmergentSkillLibraryAndWireRouting"
+
+[[lean_lib]]
 name = "AuditAll"
