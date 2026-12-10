@@ -24,4 +24,7 @@ name = "LLMEmergenceMatrix"
 name = "CrossDisciplinaryTensegrity"
 
 [[lean_lib]]
+name = "GodelEvolutionAndContinualAGI"
+
+[[lean_lib]]
 name = "AuditAll"
