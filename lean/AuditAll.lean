@@ -4,11 +4,12 @@ import AdjointIntCalculus
 import RepresentationTheory
 import ArithmeticRiemannBridge
 import LLMEmergenceMatrix
+import CrossDisciplinaryTensegrity
 
 /-!
 # AuditAll — Complete Zero-Trust Axiom Audit for `DASFoundations`
 
-Imports all 6 foundational modules and invokes `#print axioms` on EVERY core theorem
+Imports all 7 foundational modules and invokes `#print axioms` on EVERY core theorem
 to certify:
 - ZERO `sorry` / `sorryAx`
 - ZERO `native_decide` / `Lean.ofReduceBool`
@@ -117,3 +118,23 @@ to certify:
 #print axioms DASFoundations.LLMEmergenceMatrix.quantized_dot_error_bound
 #print axioms DASFoundations.LLMEmergenceMatrix.rot2d_norm_preserved
 #print axioms DASFoundations.LLMEmergenceMatrix.rot2d_relative_dot_invariance
+
+-- Module 7: CrossDisciplinaryTensegrity
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.symplectic_left_inverse
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.symplectic_right_inverse
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.symplectic_chain_reversible
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.symplectic_jacobian_det_one
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.quat_rope_norm_exact
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.quat_rope_relative_inner_invariance
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.quat_rope_noncommutative_order_sensitive
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.tensegrity_newton_zero_net_force
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.tensegrity_virtual_work_identity
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.tensegrity_elastic_energy_nonneg
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.tritAct_eq_mul
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.tritDot_eq_vecDot
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.packed_ternary_8x_fp16_and_16x_fp32
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.allosteric_michaelis_menten_bounded
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.predictive_coding_pointwise_error_bound
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.predictive_coding_zero_spike_below_threshold
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.predictive_coding_vector_l1_bound
+#print axioms DASFoundations.CrossDisciplinaryTensegrity.non_von_neumann_bus_compression

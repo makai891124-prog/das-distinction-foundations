@@ -21,4 +21,7 @@ name = "ArithmeticRiemannBridge"
 name = "LLMEmergenceMatrix"
 
 [[lean_lib]]
+name = "CrossDisciplinaryTensegrity"
+
+[[lean_lib]]
 name = "AuditAll"
