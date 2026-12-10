@@ -6,6 +6,7 @@ import ArithmeticRiemannBridge
 import LLMEmergenceMatrix
 import CrossDisciplinaryTensegrity
 import GodelEvolutionAndContinualAGI
+import AutopoieticOrganismAndHDC
 
 /-!
 # AuditAll — Complete Zero-Trust Axiom Audit for `DASFoundations`
@@ -159,3 +160,23 @@ to certify:
 #print axioms DASFoundations.GodelEvolutionAndContinualAGI.epistemic_curiosity_selects_high_uncertainty
 #print axioms DASFoundations.GodelEvolutionAndContinualAGI.bool_agree_complement_one
 #print axioms DASFoundations.GodelEvolutionAndContinualAGI.no_free_lunch_complement_conservation
+
+-- Module 9: AutopoieticOrganismAndHDC
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.hdcBind_comm
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.hdcBind_assoc
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.hdcBind_self_zero
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.hdcBind_unbinding_exact
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.hdcHamming_bind_isometry
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.hdcPerm_distributes_over_bind
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.hdcSeqEncode_order_sensitive
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.failoverGovernor_strictly_positive_liveness
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.cumulativeProgress_unbounded
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.vramEnvelope_safety_invariant
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.cooldownTimer_exact_recovery
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.sleepDownscale_restores_homeostasis
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.multiCycle_wakeSleep_viability_invariant
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.ternaryCrystallize_idempotent
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.dreamCoder_library_mdl_compression
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.btec_nand_synthesizes_core_gates
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.popperianFalsifier_rejects_counterexample
+#print axioms DASFoundations.AutopoieticOrganismAndHDC.levinEpistemicRate_asymm

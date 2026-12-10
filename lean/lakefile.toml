@@ -27,4 +27,7 @@ name = "CrossDisciplinaryTensegrity"
 name = "GodelEvolutionAndContinualAGI"
 
 [[lean_lib]]
+name = "AutopoieticOrganismAndHDC"
+
+[[lean_lib]]
 name = "AuditAll"
