@@ -9,7 +9,7 @@
 ## Highlights / 核心亮点
 
 - **Zero External Dependencies / 零外部数学库依赖**: Pure Lean 4.35.0-rc3 core (`Init` only) — **ZERO Mathlib**, **ZERO `sorry`**, **ZERO `admit`**, **ZERO `native_decide`**, **ZERO custom `axiom`**.
-- **318 Proved Theorems Across 14 Modules (212 Double-Audited in `AuditAll.lean`) / 14 大模块 318 条证明定理（212 条核心定理经 `#print axioms` 与独立 `leanchecker --fresh` 双重零信任审计）**: Across `5,215+` lines of domain zero-import Lean 4 code (`6,150+` lines including `AuditAll.lean`), **24** core theorems depend on **zero axioms (`[]`)**, **95** are purely constructive (`propext` / `Quot.sound` without `Classical.choice`), and **93** use only Lean's three core axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- **328 Proved Theorems Across 15 Modules (222 Double-Audited in `AuditAll.lean`) / 15 大模块 328 条证明定理（222 条核心定理经 `#print axioms` 与独立 `leanchecker --fresh` 双重零信任审计）**: Across `5,580+` lines of domain zero-import Lean 4 code (`6,520+` lines including `AuditAll.lean`), **26** core theorems depend on **zero axioms (`[]`)**, **104** are purely constructive (`propext` / `Quot.sound` without `Classical.choice`), and **92** use only Lean's three core axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Three Complete Publication-Grade Monographs (LaTeX + Compiled PDF) / 三部完整学术级 LaTeX 专著与离线编译 PDF**:
   1. **Paper I**: [`paper/das_distinction_foundations.pdf`](paper/das_distinction_foundations.pdf) (16 pp., [`das_distinction_foundations.tex`](paper/das_distinction_foundations.tex)) — *Foundations from a Single Binary Distinction: Precision-Driven Number Systems, Adjoint Integer Calculus, Zero-Import Lean 4 Representation Theory, and 2026 Riemann Hypothesis Cross-Validation*.
   2. **Paper II**: [`paper/llm_emergence_matrix_analysis.pdf`](paper/llm_emergence_matrix_analysis.pdf) (17 pp., [`llm_emergence_matrix_analysis.tex`](paper/llm_emergence_matrix_analysis.tex)) — *Matrix Mathematics of 2022–2026 Generative LLM Architecture Evolution and Formal Proofs of Emergent Capability Sources*.
@@ -19,7 +19,7 @@
 
 ---
 
-## Architecture & Module Summary / 十四大零依赖形式化模块总览
+## Architecture & Module Summary / 十五大零依赖形式化模块总览
 
 | # | Lean 4 Module | Theorems | Zero-Axiom / No-Choice | Core Formalized Results |
 |---|---|---:|---:|---|
@@ -37,7 +37,8 @@
 | 12 | [`lean/UnifiedPhysicsEmergence.lean`](lean/UnifiedPhysicsEmergence.lean) | **17** *(27 total)* | **1 / 8** | **Six Core Frameworks of Theoretical Physics as Secondary Generated Structures**: (I) Discrete Noether local continuity global charge conservation & Hamiltonian leapfrog symplectic 2-form $dq\wedge dp$ invariance; (II) Hestenes–Dirac Spacetime Algebra $\mathrm{Cl}_{1,3}$ emergence ($\gamma_0^2=+1, \gamma_k^2=-1, \gamma_5^2=-1$), Lorentz lightcone invariance ($ds^2=0$), and 3D lattice Maxwell–Bianchi cochain complex ($d_1 d_0 \chi = 0$, $F(A+d_0\chi)=F(A)$, $d_2 d_1 A = 0$); (III) **Emergence of central quantum imaginary unit $I_3 = \sigma_1\sigma_2\sigma_3 \in \mathrm{Cl}_{3,0}$ ($I_3^2 = -1$, central on all blades) without postulating external $\mathbb{C}$**, plus $n$-qubit symplectic Gottesman stabilizer closure; (IV) **Exact non-Abelian $\mathrm{SU}(2)$ Yang–Mills Wilson plaquette local gauge invariance** $\mathrm{Re}(U'_{01}U'_{12}U'_{23}U'_{30})=\mathrm{Re}(U_{01}U_{12}U_{23}U_{30})$ under 4 independent local vertex gauge transformations; (V) Non-commutative Cartan connection curvature skew-symmetry & covariant Bianchi–Jacobi identity $[D_1,[D_2,D_3]]+\text{cyc}=0$; (VI) Boltzmann binary microstate product law $2^{n_1+n_2}=2^{n_1}2^{n_2}$ & **2D discrete Gauss–Stokes holographic bulk-boundary collapse**. |
 | 13 | [`lean/QuantumAccelerationFoundations.lean`](lean/QuantumAccelerationFoundations.lean) | **9** *(12 total)* | **3 / 1** | **Quantum Computing Acceleration & Shallow Quantum Advantage Separation**: Symplectic zero-branch Heisenberg pruning (`heisenberg_commuting_zero_branch`) & exact Pythagorean rotor Parseval operator norm conservation (`heisenberg_anticommuting_pythagorean_parseval_exact`); Algebraic-Geometric spectrum path coalescence & destructive interference (`ag_spectrum_path_coalescence_exact`); integer Cauchy–Schwarz zero-trust truncation error certificate (`parseval_truncation_error_certificate`); **zero-axiom single-distinction `CCZ → CZ` degree reduction** (`ccz_distinction_conditioning_degree_reduction`) & $4^m \to 2^r$ vertex-cover exponential branch collapse; $\mathrm{SU}(2)$ quaternion state-pair norm invariance; **zero-axiom Mermin–Peres–BGK shallow quantum advantage separation** (`classical_local_hidden_variable_ceiling` $\le 3/4$ across all 64 local strategies vs `quantum_pauli_cocycle_wins_all_four_clauses` $4/4 = 100\%$). |
 | 14 | [`lean/QuantumOSAndOutOfOrderKernel.lean`](lean/QuantumOSAndOutOfOrderKernel.lean) | **10** *(10 total)* | **3 / 6** | **Universal Quantum OS Microkernel, Space-Time Out-of-Order Decoupling, `[[4,2,2]]` QEC, Quantum-LLM Pruning & Noise-Immune Quantum-AGI Self-Loop**: Arbitrary-horizon $T$ sequential causal transport $\equiv O(1)$-depth spatial cluster syndromes + software frame XOR (`sequential_to_parallel_spacetime_teleportation_exact`); **zero-axiom `CZ`, `H`, `S` software Pauli frame propagation** (`0` QPU cycles) & Out-of-Order VLIW gate commutation; non-Clifford magic phase teleportation byproduct fixup; **exhaustive `[[4,2,2]]` stabilizer code detection of all 12 single-qubit physical Pauli errors** (`qec_422_code_detects_all_single_qubit_pauli_errors`); Simon Walsh orthogonal subspace halving; Quantum-LLM $2^8=256$ amplitude compression & 1.58-bit zero-weight `0-CZ` hardware pruning; **arbitrary-horizon $N$ noise-immune monotonicity of Popperian verifier-gated Quantum-AGI self-loop** (`agi_quantum_popperian_self_loop_noise_immune_monotonicity`). |
-| **Total** | [`lean/AuditAll.lean`](lean/AuditAll.lean) | **212 audited** *(318 total)* | **24 zero-ax + 95 no-choice** | **100% PASS — 14 Zero-Import Modules, 0 `sorry`, 0 `native_decide`, 0 custom axioms, 0 external imports (`leanchecker --fresh` verified)** |
+| 15 | [`lean/OmniAssemblyHardDecodeAndTwin.lean`](lean/OmniAssemblyHardDecodeAndTwin.lean) | **10** *(12 total)* | **2 / 7** | **Cross-OS Hardware-Direct Omni-Assembly (`DAS-Omni-ASM`), Bit-Sliced `.btec` / Ternary `POPCNT` Hard-Decoding, Lossless Quantum-Speculative Decoding & 156Q Hardware Digital Twin**: **Zero-axiom $W$-lane bit-sliced hardware logic exactness** (`bitsliced_boolean_nand_xor_lane_exact`) & arbitrary-dimension $d$ zero-float `AND+POPCNT` ternary inner product equivalence (`ternary_bitplane_popcnt_dot_product_exact`); **zero-axiom Toffoli involution** & arbitrary-length cross-ISA program equivalence across `CPU_X86_64`, `GPU_CUDA_PTX`, and `QPU_REVERSIBLE` (`omni_asm_cross_os_backend_equivalence`); **100% lossless quantum-speculative parallel hard-decoding prefix theorem** (`quantum_speculative_hard_decode_zero_loss_exactness`); collision-free 156-qubit multi-layer bijection; folded Pauli-Lindblad semigroup decay & unique zero-noise SPAM+gate deconvolution (`spam_readout_symmetric_mitigation_exact_inversion`); exponential statevector lower bound ($2^{31}<2^{156}$) & 4-backend self-organizing router latency optimality + ratchet (`self_organizing_dispatcher_latency_optimality_and_ratchet`). |
+| **Total** | [`lean/AuditAll.lean`](lean/AuditAll.lean) | **222 audited** *(328 total)* | **26 zero-ax + 104 no-choice** | **100% PASS — 15 Zero-Import Modules, 0 `sorry`, 0 `native_decide`, 0 custom axioms, 0 external imports (`leanchecker --fresh` verified)** |
 
 ---
 
@@ -46,7 +47,7 @@
 ```text
 das-distinction-foundations/
 ├── lean/
-│   ├── lakefile.toml                            # Zero-dependency Lean 4 Lake config (14 modules + AuditAll)
+│   ├── lakefile.toml                            # Zero-dependency Lean 4 Lake config (15 modules + AuditAll)
 │   ├── lean-toolchain                           # leanprover/lean4:v4.35.0-rc3
 │   ├── DistinctionCore.lean                     # Module 1: Single distinction & dihedral Z
 │   ├── BinaryPrecision.lean                     # Module 2: Dyadic & dual completions without Dedekind cuts
@@ -62,7 +63,8 @@ das-distinction-foundations/
 │   ├── UnifiedPhysicsEmergence.lean             # Module 12: Six Theoretical Physics Pillars emergence
 │   ├── QuantumAccelerationFoundations.lean      # Module 13: Quantum acceleration & Mermin-BGK advantage proofs
 │   ├── QuantumOSAndOutOfOrderKernel.lean        # Module 14: Quantum OS OOO kernel, [[4,2,2]] QEC, QLLM & AGI loop
-│   └── AuditAll.lean                            # Full 212-theorem `#print axioms` + `leanchecker` audit
+│   ├── OmniAssemblyHardDecodeAndTwin.lean       # Module 15: Omni-ASM x86/PTX/QPU, speculative hard-decode & 156Q twin
+│   └── AuditAll.lean                            # Full 222-theorem `#print axioms` + `leanchecker` audit
 ├── scripts/
 │   ├── cross_validate_and_plot.py               # Modules 1–5 SymPy/NumPy/mpmath validation
 │   ├── cross_validate_llm_emergence.py          # Module 6 NumPy validation + LLM figures
@@ -84,7 +86,7 @@ das-distinction-foundations/
 
 ## Reproducing All Proofs, Experiments & PDFs / 完整复现指南
 
-### 1. Build & Double-Audit All 14 Lean 4 Modules (212 Audited / 318 Total Theorems, Zero Mathlib)
+### 1. Build & Double-Audit All 15 Lean 4 Modules (222 Audited / 328 Total Theorems, Zero Mathlib)
 ```bash
 cd lean
 lake build

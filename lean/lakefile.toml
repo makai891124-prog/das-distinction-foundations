@@ -45,4 +45,7 @@ name = "QuantumAccelerationFoundations"
 name = "QuantumOSAndOutOfOrderKernel"
 
 [[lean_lib]]
+name = "OmniAssemblyHardDecodeAndTwin"
+
+[[lean_lib]]
 name = "AuditAll"
