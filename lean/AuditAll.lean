@@ -10,11 +10,12 @@ import AutopoieticOrganismAndHDC
 import EmergentSkillLibraryAndWireRouting
 import SetCategoryGeoUnification
 import UnifiedPhysicsEmergence
+import QuantumAccelerationFoundations
 
 /-!
 # AuditAll — Complete Zero-Trust Axiom Audit for `DASFoundations`
 
-Imports all 12 foundational modules and invokes `#print axioms` on EVERY core theorem
+Imports all 13 foundational modules and invokes `#print axioms` on EVERY core theorem
 to certify:
 - ZERO `sorry` / `sorryAx`
 - ZERO `native_decide` / `Lean.ofReduceBool`
@@ -238,3 +239,14 @@ to certify:
 #print axioms DASFoundations.UnifiedPhysicsEmergence.boltzmann_microstate_product_and_landauer
 #print axioms DASFoundations.UnifiedPhysicsEmergence.holographic_2d_gauss_stokes_bulk_boundary_duality
 #print axioms DASFoundations.UnifiedPhysicsEmergence.das_six_pillars_master_consistency
+
+-- Module 13: QuantumAccelerationFoundations
+#print axioms DASFoundations.QuantumAccelerationFoundations.heisenberg_commuting_zero_branch
+#print axioms DASFoundations.QuantumAccelerationFoundations.heisenberg_anticommuting_pythagorean_parseval_exact
+#print axioms DASFoundations.QuantumAccelerationFoundations.ag_spectrum_path_coalescence_exact
+#print axioms DASFoundations.QuantumAccelerationFoundations.parseval_truncation_error_certificate
+#print axioms DASFoundations.QuantumAccelerationFoundations.ccz_distinction_conditioning_degree_reduction
+#print axioms DASFoundations.QuantumAccelerationFoundations.vertex_cover_exponential_branch_saving
+#print axioms DASFoundations.QuantumAccelerationFoundations.quat_su2_statepair_norm_invariant
+#print axioms DASFoundations.QuantumAccelerationFoundations.classical_local_hidden_variable_ceiling
+#print axioms DASFoundations.QuantumAccelerationFoundations.quantum_pauli_cocycle_wins_all_four_clauses
