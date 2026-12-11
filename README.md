@@ -9,7 +9,7 @@
 ## Highlights / 核心亮点
 
 - **Zero External Dependencies / 零外部数学库依赖**: Pure Lean 4.35.0-rc3 core (`Init` only) — **ZERO Mathlib**, **ZERO `sorry`**, **ZERO `admit`**, **ZERO `native_decide`**, **ZERO custom `axiom`**.
-- **328 Proved Theorems Across 15 Modules (222 Double-Audited in `AuditAll.lean`) / 15 大模块 328 条证明定理（222 条核心定理经 `#print axioms` 与独立 `leanchecker --fresh` 双重零信任审计）**: Across `5,580+` lines of domain zero-import Lean 4 code (`6,520+` lines including `AuditAll.lean`), **26** core theorems depend on **zero axioms (`[]`)**, **104** are purely constructive (`propext` / `Quot.sound` without `Classical.choice`), and **92** use only Lean's three core axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- **338 Proved Theorems Across 16 Modules (232 Double-Audited in `AuditAll.lean`) / 16 大模块 338 条证明定理（232 条核心定理经 `#print axioms` 与独立 `leanchecker --fresh` 双重零信任审计）**: Across `5,800+` lines of domain zero-import Lean 4 code (`6,760+` lines including `AuditAll.lean`), **30** core theorems depend on **zero axioms (`[]`)**, **110** are purely constructive (`propext` / `Quot.sound` without `Classical.choice`), and **92** use only Lean's three core axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Three Complete Publication-Grade Monographs (LaTeX + Compiled PDF) / 三部完整学术级 LaTeX 专著与离线编译 PDF**:
   1. **Paper I**: [`paper/das_distinction_foundations.pdf`](paper/das_distinction_foundations.pdf) (16 pp., [`das_distinction_foundations.tex`](paper/das_distinction_foundations.tex)) — *Foundations from a Single Binary Distinction: Precision-Driven Number Systems, Adjoint Integer Calculus, Zero-Import Lean 4 Representation Theory, and 2026 Riemann Hypothesis Cross-Validation*.
   2. **Paper II**: [`paper/llm_emergence_matrix_analysis.pdf`](paper/llm_emergence_matrix_analysis.pdf) (17 pp., [`llm_emergence_matrix_analysis.tex`](paper/llm_emergence_matrix_analysis.tex)) — *Matrix Mathematics of 2022–2026 Generative LLM Architecture Evolution and Formal Proofs of Emergent Capability Sources*.
@@ -19,7 +19,7 @@
 
 ---
 
-## Architecture & Module Summary / 十五大零依赖形式化模块总览
+## Architecture & Module Summary / 十六大零依赖形式化模块总览
 
 | # | Lean 4 Module | Theorems | Zero-Axiom / No-Choice | Core Formalized Results |
 |---|---|---:|---:|---|
@@ -38,7 +38,8 @@
 | 13 | [`lean/QuantumAccelerationFoundations.lean`](lean/QuantumAccelerationFoundations.lean) | **9** *(12 total)* | **3 / 1** | **Quantum Computing Acceleration & Shallow Quantum Advantage Separation**: Symplectic zero-branch Heisenberg pruning (`heisenberg_commuting_zero_branch`) & exact Pythagorean rotor Parseval operator norm conservation (`heisenberg_anticommuting_pythagorean_parseval_exact`); Algebraic-Geometric spectrum path coalescence & destructive interference (`ag_spectrum_path_coalescence_exact`); integer Cauchy–Schwarz zero-trust truncation error certificate (`parseval_truncation_error_certificate`); **zero-axiom single-distinction `CCZ → CZ` degree reduction** (`ccz_distinction_conditioning_degree_reduction`) & $4^m \to 2^r$ vertex-cover exponential branch collapse; $\mathrm{SU}(2)$ quaternion state-pair norm invariance; **zero-axiom Mermin–Peres–BGK shallow quantum advantage separation** (`classical_local_hidden_variable_ceiling` $\le 3/4$ across all 64 local strategies vs `quantum_pauli_cocycle_wins_all_four_clauses` $4/4 = 100\%$). |
 | 14 | [`lean/QuantumOSAndOutOfOrderKernel.lean`](lean/QuantumOSAndOutOfOrderKernel.lean) | **10** *(10 total)* | **3 / 6** | **Universal Quantum OS Microkernel, Space-Time Out-of-Order Decoupling, `[[4,2,2]]` QEC, Quantum-LLM Pruning & Noise-Immune Quantum-AGI Self-Loop**: Arbitrary-horizon $T$ sequential causal transport $\equiv O(1)$-depth spatial cluster syndromes + software frame XOR (`sequential_to_parallel_spacetime_teleportation_exact`); **zero-axiom `CZ`, `H`, `S` software Pauli frame propagation** (`0` QPU cycles) & Out-of-Order VLIW gate commutation; non-Clifford magic phase teleportation byproduct fixup; **exhaustive `[[4,2,2]]` stabilizer code detection of all 12 single-qubit physical Pauli errors** (`qec_422_code_detects_all_single_qubit_pauli_errors`); Simon Walsh orthogonal subspace halving; Quantum-LLM $2^8=256$ amplitude compression & 1.58-bit zero-weight `0-CZ` hardware pruning; **arbitrary-horizon $N$ noise-immune monotonicity of Popperian verifier-gated Quantum-AGI self-loop** (`agi_quantum_popperian_self_loop_noise_immune_monotonicity`). |
 | 15 | [`lean/OmniAssemblyHardDecodeAndTwin.lean`](lean/OmniAssemblyHardDecodeAndTwin.lean) | **10** *(12 total)* | **2 / 7** | **Cross-OS Hardware-Direct Omni-Assembly (`DAS-Omni-ASM`), Bit-Sliced `.btec` / Ternary `POPCNT` Hard-Decoding, Lossless Quantum-Speculative Decoding & 156Q Hardware Digital Twin**: **Zero-axiom $W$-lane bit-sliced hardware logic exactness** (`bitsliced_boolean_nand_xor_lane_exact`) & arbitrary-dimension $d$ zero-float `AND+POPCNT` ternary inner product equivalence (`ternary_bitplane_popcnt_dot_product_exact`); **zero-axiom Toffoli involution** & arbitrary-length cross-ISA program equivalence across `CPU_X86_64`, `GPU_CUDA_PTX`, and `QPU_REVERSIBLE` (`omni_asm_cross_os_backend_equivalence`); **100% lossless quantum-speculative parallel hard-decoding prefix theorem** (`quantum_speculative_hard_decode_zero_loss_exactness`); collision-free 156-qubit multi-layer bijection; folded Pauli-Lindblad semigroup decay & unique zero-noise SPAM+gate deconvolution (`spam_readout_symmetric_mitigation_exact_inversion`); exponential statevector lower bound ($2^{31}<2^{156}$) & 4-backend self-organizing router latency optimality + ratchet (`self_organizing_dispatcher_latency_optimality_and_ratchet`). |
-| **Total** | [`lean/AuditAll.lean`](lean/AuditAll.lean) | **222 audited** *(328 total)* | **26 zero-ax + 104 no-choice** | **100% PASS — 15 Zero-Import Modules, 0 `sorry`, 0 `native_decide`, 0 custom axioms, 0 external imports (`leanchecker --fresh` verified)** |
+| 16 | [`lean/QuantumPruningAndBareMetalJIT.lean`](lean/QuantumPruningAndBareMetalJIT.lean) | **10** *(10 total)* | **4 / 6** | **Quantum-Ising Frustrated Weight Co-Pruning, Equivalent `.btec`/`.dasm` Algebraic Circuit Pruning, Bare-Metal VEX/AVX2 Machine-Code JIT & 16-Unit Pipeline Ratchet**: **Zero-axiom dead-gate reachability elimination** (`dead_gate_reachability_pruning_exact`), **zero-axiom algebraic idempotent/constant-folding identities** (`algebraic_idempotent_cancel_pruning_exact`), and **zero-axiom Common Subexpression Elimination (`CSE`)** (`cse_structural_hash_dedup_exact`); exact `0`-error forward equivalence of tied-head deduplication & packed 2-bit ternary weights (`tied_embedding_and_frozen_ternary_forward_exact`); frustrated antiferromagnetic Ising co-pruning $1$-of-$2$ orthogonal survivor selection (`ising_copruning_frustrated_pair_penalty_exact`, $E(1,0)=E(0,1)=-h < \min(E(1,1), E(0,0))$ for $0<h<J$); Digital Twin near-identity Pauli-Lindblad coupler pruning bound (`digital_twin_identity_coupler_pruning_bound`); **branchless straight-line `YMM0..YMM15` VEX/AVX2 machine-code JIT register-lane equivalence** (`vex_avx2_register_jit_straightline_equivalence`) & **zero-axiom $24\times 256 = 6,144$-way hyper-parallel scaling** (`hyperparallel_thread_simd_throughput_scaling`); low-rank residual energy non-negativity & 16-Compute-Unit (`CU-01..CU-16`) monotonic capability ratchet (`sixteen_unit_hierarchical_pipeline_ratchet`). |
+| **Total** | [`lean/AuditAll.lean`](lean/AuditAll.lean) | **232 audited** *(338 total)* | **30 zero-ax + 110 no-choice** | **100% PASS — 16 Zero-Import Modules, 0 `sorry`, 0 `native_decide`, 0 custom axioms, 0 external imports (`leanchecker --fresh` verified)** |
 
 ---
 
@@ -47,7 +48,7 @@
 ```text
 das-distinction-foundations/
 ├── lean/
-│   ├── lakefile.toml                            # Zero-dependency Lean 4 Lake config (15 modules + AuditAll)
+│   ├── lakefile.toml                            # Zero-dependency Lean 4 Lake config (16 modules + AuditAll)
 │   ├── lean-toolchain                           # leanprover/lean4:v4.35.0-rc3
 │   ├── DistinctionCore.lean                     # Module 1: Single distinction & dihedral Z
 │   ├── BinaryPrecision.lean                     # Module 2: Dyadic & dual completions without Dedekind cuts
@@ -64,7 +65,8 @@ das-distinction-foundations/
 │   ├── QuantumAccelerationFoundations.lean      # Module 13: Quantum acceleration & Mermin-BGK advantage proofs
 │   ├── QuantumOSAndOutOfOrderKernel.lean        # Module 14: Quantum OS OOO kernel, [[4,2,2]] QEC, QLLM & AGI loop
 │   ├── OmniAssemblyHardDecodeAndTwin.lean       # Module 15: Omni-ASM x86/PTX/QPU, speculative hard-decode & 156Q twin
-│   └── AuditAll.lean                            # Full 222-theorem `#print axioms` + `leanchecker` audit
+│   ├── QuantumPruningAndBareMetalJIT.lean       # Module 16: Quantum co-pruning, .btec DAG pruning & bare-metal VEX JIT
+│   └── AuditAll.lean                            # Full 232-theorem `#print axioms` + `leanchecker` audit
 ├── scripts/
 │   ├── cross_validate_and_plot.py               # Modules 1–5 SymPy/NumPy/mpmath validation
 │   ├── cross_validate_llm_emergence.py          # Module 6 NumPy validation + LLM figures
@@ -86,7 +88,7 @@ das-distinction-foundations/
 
 ## Reproducing All Proofs, Experiments & PDFs / 完整复现指南
 
-### 1. Build & Double-Audit All 15 Lean 4 Modules (222 Audited / 328 Total Theorems, Zero Mathlib)
+### 1. Build & Double-Audit All 16 Lean 4 Modules (232 Audited / 338 Total Theorems, Zero Mathlib)
 ```bash
 cd lean
 lake build
@@ -115,7 +117,7 @@ tectonic -X compile das_unified_math_physics_foundation.tex
 
 ## Companion Open-Source Repositories / 伴随开源工程体系
 
-- **[`das-quantum-advantage`](https://github.com/makai891124-prog/das-quantum-advantage)**: 24-core Pure-Rust + CUDA DAS quantum computing acceleration engine (`DAS-Symplectic-AG`, `DAS-Arf-IQP`, 31-qubit `16 GiB` `DAS-HyperStream-QuatRotor`), 127Q Eagle / 128Q `CCZ`-IQP / 1,024Q BGK quantum advantage benchmarks, 5-oracle (`Stim`/`Cirq`/`Qiskit`) verification & Paper VII.
+- **[`das-quantum-advantage`](https://github.com/makai891124-prog/das-quantum-advantage)**: 24-core Pure-Rust + CUDA/PTX + Bare-Metal VEX/AVX2 Machine-Code JIT (`das-baremetal-jit`, `27.47–33.24 Trillion` effective gates/s, `-98.56%` `.btec` circuit pruning), Three-Chip 468Q IBM Heron r2 (`ibm_kingston`/`ibm_marrakesh`/`ibm_fez`) experiments, 156Q Quantum Weight Co-Pruning (`.dasp` `9.53x–28.49x` & `.dastwin` `5.17x`), `das-qos-kernel`, `das-omni-asm`, and Papers VII–XI.
 - **[`quat-qft-sim`](https://github.com/makai891124-prog/quat-qft-sim)**: GPU 4D $\mathrm{SU}(2)$ Wilson Lattice Gauge Theory, $M_2(\mathbb{H})$ Dirac–Maxwell dictionary, and Lean 4 formal chiral electroweak boundary proofs (`QuatPhysics.lean`).
 - **[`quat-qec-sim`](https://github.com/makai891124-prog/quat-qec-sim)**: Symplectic Pauli & quaternion quantum error-correction stabilizer simulation engine.
 - **[`qwen4-hyperstream`](https://github.com/makai891124-prog/qwen4-hyperstream)**: Pure-Rust 3-tier heterogeneous inference & Rank-32 In-Place TTT engine for 56.07 GiB `Qwen/Qwen4-35B-A3B-FP8`.
