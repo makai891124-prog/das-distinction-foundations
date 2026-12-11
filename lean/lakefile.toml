@@ -42,4 +42,7 @@ name = "UnifiedPhysicsEmergence"
 name = "QuantumAccelerationFoundations"
 
 [[lean_lib]]
+name = "QuantumOSAndOutOfOrderKernel"
+
+[[lean_lib]]
 name = "AuditAll"
