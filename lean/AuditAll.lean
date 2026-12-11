@@ -8,11 +8,13 @@ import CrossDisciplinaryTensegrity
 import GodelEvolutionAndContinualAGI
 import AutopoieticOrganismAndHDC
 import EmergentSkillLibraryAndWireRouting
+import SetCategoryGeoUnification
+import UnifiedPhysicsEmergence
 
 /-!
 # AuditAll — Complete Zero-Trust Axiom Audit for `DASFoundations`
 
-Imports all 7 foundational modules and invokes `#print axioms` on EVERY core theorem
+Imports all 12 foundational modules and invokes `#print axioms` on EVERY core theorem
 to certify:
 - ZERO `sorry` / `sorryAx`
 - ZERO `native_decide` / `Lean.ofReduceBool`
@@ -199,3 +201,40 @@ to certify:
 #print axioms DASFoundations.EmergentSkillLibraryAndWireRouting.int_polarization_quarter_square
 #print axioms DASFoundations.EmergentSkillLibraryAndWireRouting.btecMux_algebraic_laws
 #print axioms DASFoundations.EmergentSkillLibraryAndWireRouting.btec_fullAdder_exact_arithmetic
+
+-- Module 11: SetCategoryGeoUnification
+#print axioms DASFoundations.SetCategoryGeoUnification.distAnd_distrib_xor
+#print axioms DASFoundations.SetCategoryGeoUnification.dset_extensionality
+#print axioms DASFoundations.SetCategoryGeoUnification.dset_f2_boolean_ring_laws
+#print axioms DASFoundations.SetCategoryGeoUnification.lawvere_cantor_russell_no_surjection
+#print axioms DASFoundations.SetCategoryGeoUnification.topos_subobject_classifier_universal
+#print axioms DASFoundations.SetCategoryGeoUnification.yoneda_lemma_exact_bijection
+#print axioms DASFoundations.SetCategoryGeoUnification.galois_adjunction_unit_counit
+#print axioms DASFoundations.SetCategoryGeoUnification.specPoint_orthogonal_exclusion
+#print axioms DASFoundations.SetCategoryGeoUnification.algGeo_stone_grothendieck_duality
+#print axioms DASFoundations.SetCategoryGeoUnification.algGeo_zariski_triple_closure
+#print axioms DASFoundations.SetCategoryGeoUnification.cliffordCocycle_associative
+#print axioms DASFoundations.SetCategoryGeoUnification.clifford_zero_signature_exterior_nilpotent
+#print axioms DASFoundations.SetCategoryGeoUnification.clifford_unitSig_cocycle_sq_one
+#print axioms DASFoundations.SetCategoryGeoUnification.hestenes_inner_plus_wedge_identity
+#print axioms DASFoundations.SetCategoryGeoUnification.clifford_generator_sq_eq_signature
+#print axioms DASFoundations.SetCategoryGeoUnification.clifford_orthogonal_generators_anticommute
+
+-- Module 12: UnifiedPhysicsEmergence
+#print axioms DASFoundations.UnifiedPhysicsEmergence.noether_temporal_charge_conserved
+#print axioms DASFoundations.UnifiedPhysicsEmergence.noether_local_continuity_global_charge
+#print axioms DASFoundations.UnifiedPhysicsEmergence.hamiltonian_symplectic_2form_invariance
+#print axioms DASFoundations.UnifiedPhysicsEmergence.spacetime_dirac_cl13_emergence
+#print axioms DASFoundations.UnifiedPhysicsEmergence.lorentz_boost_interval_and_lightcone_invariance
+#print axioms DASFoundations.UnifiedPhysicsEmergence.maxwell_d1_d0_zero_and_u1_gauge_invariance
+#print axioms DASFoundations.UnifiedPhysicsEmergence.maxwell_3d_cube_bianchi_identity
+#print axioms DASFoundations.UnifiedPhysicsEmergence.quantum_pauli_cl30_emergent_complex_unit
+#print axioms DASFoundations.UnifiedPhysicsEmergence.quantum_symplectic_pauli_and_stabilizer_closure
+#print axioms DASFoundations.UnifiedPhysicsEmergence.unit_quat_mul_conj_eq_one
+#print axioms DASFoundations.UnifiedPhysicsEmergence.quat_real_trace_cyclic
+#print axioms DASFoundations.UnifiedPhysicsEmergence.yang_mills_su2_wilson_plaquette_gauge_invariant
+#print axioms DASFoundations.UnifiedPhysicsEmergence.cartan_nonflat_curvature_witness
+#print axioms DASFoundations.UnifiedPhysicsEmergence.einstein_cartan_curvature_bianchi_jacobi
+#print axioms DASFoundations.UnifiedPhysicsEmergence.boltzmann_microstate_product_and_landauer
+#print axioms DASFoundations.UnifiedPhysicsEmergence.holographic_2d_gauss_stokes_bulk_boundary_duality
+#print axioms DASFoundations.UnifiedPhysicsEmergence.das_six_pillars_master_consistency

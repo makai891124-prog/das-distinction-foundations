@@ -33,4 +33,10 @@ name = "AutopoieticOrganismAndHDC"
 name = "EmergentSkillLibraryAndWireRouting"
 
 [[lean_lib]]
+name = "SetCategoryGeoUnification"
+
+[[lean_lib]]
+name = "UnifiedPhysicsEmergence"
+
+[[lean_lib]]
 name = "AuditAll"

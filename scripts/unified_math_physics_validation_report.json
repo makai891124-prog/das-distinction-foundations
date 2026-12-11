@@ -1,0 +1,270 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "elapsed_seconds": 3.71,
+  "set_topos_cantor": {
+    "cantor_random_trials": 10000,
+    "cantor_diagonal_collisions": 0,
+    "f2_boolean_ring_triple_checks": 4096,
+    "f2_boolean_ring_defects": 0,
+    "precision_stage_cards": [
+      {
+        "n": 1,
+        "power_card": 2
+      },
+      {
+        "n": 2,
+        "power_card": 4
+      },
+      {
+        "n": 3,
+        "power_card": 8
+      },
+      {
+        "n": 4,
+        "power_card": 16
+      },
+      {
+        "n": 5,
+        "power_card": 32
+      },
+      {
+        "n": 6,
+        "power_card": 64
+      }
+    ]
+  },
+  "category_yoneda": {
+    "candidate_arrow_families_scanned": 288,
+    "valid_natural_transformations_found": 3,
+    "target_presheaf_cardinality_F_A": 3,
+    "yoneda_exact_bijection_verified": true
+  },
+  "alg_geo_spectrum": {
+    "space_points_n": 4,
+    "coordinate_ring_size": 16,
+    "total_boolean_functionals_scanned": 65536,
+    "ring_homomorphisms_found": 4,
+    "exact_match_with_ev_points": true,
+    "zariski_closure_trials": 2000,
+    "zariski_closure_defects": 0
+  },
+  "clifford_ga_ag": {
+    "signatures_tested_4d": 81,
+    "total_associativity_triples_checked": 331776,
+    "associativity_defects": 0,
+    "dirac_cl13_matrix_isomorphism_max_err": 0.0,
+    "grassmann_degeneration_curve": [
+      {
+        "lambda": 0.0,
+        "rel_frob_to_grassmann": 0.0
+      },
+      {
+        "lambda": 0.05,
+        "rel_frob_to_grassmann": 0.05777112007999384
+      },
+      {
+        "lambda": 0.1,
+        "rel_frob_to_grassmann": 0.11575900946192025
+      },
+      {
+        "lambda": 0.15,
+        "rel_frob_to_grassmann": 0.17418148771916753
+      },
+      {
+        "lambda": 0.2,
+        "rel_frob_to_grassmann": 0.2332584684130884
+      },
+      {
+        "lambda": 0.25,
+        "rel_frob_to_grassmann": 0.2932129897558997
+      },
+      {
+        "lambda": 0.3,
+        "rel_frob_to_grassmann": 0.35427222583770246
+      },
+      {
+        "lambda": 0.35,
+        "rel_frob_to_grassmann": 0.416668472218889
+      },
+      {
+        "lambda": 0.4,
+        "rel_frob_to_grassmann": 0.4806400999490288
+      },
+      {
+        "lambda": 0.45,
+        "rel_frob_to_grassmann": 0.5464324724191109
+      },
+      {
+        "lambda": 0.5,
+        "rel_frob_to_grassmann": 0.6142988198942407
+      },
+      {
+        "lambda": 0.55,
+        "rel_frob_to_grassmann": 0.6845010671139322
+      },
+      {
+        "lambda": 0.6,
+        "rel_frob_to_grassmann": 0.7573106099877382
+      },
+      {
+        "lambda": 0.65,
+        "rel_frob_to_grassmann": 0.8330090381498697
+      },
+      {
+        "lambda": 0.7,
+        "rel_frob_to_grassmann": 0.9118888009558196
+      },
+      {
+        "lambda": 0.75,
+        "rel_frob_to_grassmann": 0.9942538153882351
+      },
+      {
+        "lambda": 0.8,
+        "rel_frob_to_grassmann": 1.08042001526384
+      },
+      {
+        "lambda": 0.85,
+        "rel_frob_to_grassmann": 1.1707158420687973
+      },
+      {
+        "lambda": 0.9,
+        "rel_frob_to_grassmann": 1.265482678664548
+      },
+      {
+        "lambda": 0.95,
+        "rel_frob_to_grassmann": 1.3650752279672143
+      },
+      {
+        "lambda": 1.0,
+        "rel_frob_to_grassmann": 1.469861839480328
+      }
+    ]
+  },
+  "mech_rel_maxwell": {
+    "symplectic_2form_max_err_5000_steps": 2.0605739337042905e-13,
+    "symplectic_final_energy_err": 0.008460521272828148,
+    "euler_final_energy_err": 1.257636859218736,
+    "lorentz_boost_interval_max_err": 6.199485369506874e-12,
+    "maxwell_3d_grid_cubes": 4096,
+    "maxwell_d1_d0_exact_int_residual": 0,
+    "maxwell_u1_gauge_exact_int_residual": 0,
+    "maxwell_3d_bianchi_d2_d1_exact_int_residual": 0
+  },
+  "quantum_yang_mills": {
+    "cl30_i3_sq_err": 0.0,
+    "cl30_i3_centrality_err": 0.0,
+    "cl30_schrodinger_rotor_max_err": 2.7755575615628914e-15,
+    "stabilizer_64qubit_commutation_defects": 0,
+    "yang_mills_4d_sites": 1296,
+    "yang_mills_4d_plaquettes": 7776,
+    "yang_mills_open_link_rms_shift": 0.7097555856600067,
+    "yang_mills_max_pointwise_plaquette_gauge_err": 1.1102230246251565e-15,
+    "yang_mills_mean_action_gauge_err": 2.6020852139652106e-18,
+    "quat_qft_sim_gpu_bridged": true,
+    "quat_qft_sim_plaquette_gauge_err": 6.071532165918825e-18
+  },
+  "gravity_thermo": {
+    "cartan_curvature_max_norm": 16.678660919786584,
+    "cartan_bianchi_jacobi_max_err_1000_frames": 1.687538997430238e-14,
+    "holographic_stokes_2d_64x64_exact_int_diff": 0,
+    "holographic_stokes_3d_24cubed_float_err": 7.815970093361102e-14
+  },
+  "lean_census": {
+    "total_modules": 12,
+    "total_lean_lines": 5315,
+    "total_module_theorems": 296,
+    "audit_all_print_axioms_count": 193,
+    "modules": [
+      {
+        "index": 1,
+        "module": "DistinctionCore",
+        "lines": 230,
+        "theorems": 23,
+        "sorries": 0
+      },
+      {
+        "index": 2,
+        "module": "BinaryPrecision",
+        "lines": 412,
+        "theorems": 31,
+        "sorries": 0
+      },
+      {
+        "index": 3,
+        "module": "AdjointIntCalculus",
+        "lines": 321,
+        "theorems": 21,
+        "sorries": 0
+      },
+      {
+        "index": 4,
+        "module": "RepresentationTheory",
+        "lines": 533,
+        "theorems": 36,
+        "sorries": 0
+      },
+      {
+        "index": 5,
+        "module": "ArithmeticRiemannBridge",
+        "lines": 313,
+        "theorems": 13,
+        "sorries": 0
+      },
+      {
+        "index": 6,
+        "module": "LLMEmergenceMatrix",
+        "lines": 663,
+        "theorems": 33,
+        "sorries": 0
+      },
+      {
+        "index": 7,
+        "module": "CrossDisciplinaryTensegrity",
+        "lines": 416,
+        "theorems": 20,
+        "sorries": 0
+      },
+      {
+        "index": 8,
+        "module": "GodelEvolutionAndContinualAGI",
+        "lines": 352,
+        "theorems": 18,
+        "sorries": 0
+      },
+      {
+        "index": 9,
+        "module": "AutopoieticOrganismAndHDC",
+        "lines": 413,
+        "theorems": 23,
+        "sorries": 0
+      },
+      {
+        "index": 10,
+        "module": "EmergentSkillLibraryAndWireRouting",
+        "lines": 290,
+        "theorems": 16,
+        "sorries": 0
+      },
+      {
+        "index": 11,
+        "module": "SetCategoryGeoUnification",
+        "lines": 717,
+        "theorems": 35,
+        "sorries": 0
+      },
+      {
+        "index": 12,
+        "module": "UnifiedPhysicsEmergence",
+        "lines": 655,
+        "theorems": 27,
+        "sorries": 0
+      }
+    ]
+  },
+  "generated_figures": [
+    "unified_fig1_distinction_set_cat_topos.pdf",
+    "unified_fig2_ga_ag_cocycle_duality.pdf",
+    "unified_fig3_six_physics_pillars_verification.pdf",
+    "unified_fig4_theorem_audit_and_boundaries.pdf"
+  ]
+}
