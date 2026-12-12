@@ -51,4 +51,7 @@ name = "OmniAssemblyHardDecodeAndTwin"
 name = "QuantumPruningAndBareMetalJIT"
 
 [[lean_lib]]
+name = "QuantumHighDimManifoldAndQwen4Boost"
+
+[[lean_lib]]
 name = "AuditAll"
